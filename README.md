@@ -102,14 +102,16 @@ A camada de dados utiliza **EF Core** para operações com Migrations e **Dapper
 
 ---
 ## Acesso
+
 - Acesse em https://bope-demo.runasp.net
 - Entre com os dados abaixo, para acessar todos os módulos do sistema (com banco de dados ofuscado)
   
-  **Criei um usuário padrão **
+  **Dados do usuário de testes**
   ```bash
     Usuario: testador
     Senha: teste123
   ```
+  
 ---
 
 ## Pré-requisitos

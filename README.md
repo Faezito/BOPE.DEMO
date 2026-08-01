@@ -101,6 +101,16 @@ A camada de dados utiliza **EF Core** para operações com Migrations e **Dapper
 - **API de backup** — Z5.API com endpoint de backup e ofuscação de dados sensíveis.
 
 ---
+## Acesso
+- Acesse em https://bope-demo.runasp.net
+- Entre com os dados abaixo, para acessar todos os módulos do sistema (com banco de dados ofuscado)
+  
+  **Criei um usuário padrão **
+  ```bash
+    Usuario: testador
+    Senha: teste123
+  ```
+---
 
 ## Pré-requisitos
 

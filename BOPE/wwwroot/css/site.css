@@ -8,8 +8,8 @@
     --darkgray: #6b6a6a;
     --lightgray: #cfcfcf;
     --darkpurple: #020617;
-    --vinhoclaro: #600000;
-    --vinhoescuro: #240206;
+    --bopeMain: #283d6e;
+    --bopeMainDark: #0f172a;
     --ouroclaro: #D4AF37;
     --ouroescuro: #665009;
     --cinza-grafite: #2C2C2C;
@@ -179,11 +179,11 @@ input:required:invalid, select:required:invalid {
 }
 
 .text-vinhoclaro{
-    color: var(--vinhoclaro);
+    color: var(--bopeMain);
 }
 
 .text-vinhoescuro{
-    color: var(--vinhoescuro);
+    color: var(--bopeMainDark);
 }
 
 .text-ouro{
@@ -223,7 +223,7 @@ input:required:invalid, select:required:invalid {
 }
 
 .bg-bope {
-    background-color: var(--vinhoclaro);
+    background-color: var(--bopeMain);
 }
 
 .bg-ouro {
@@ -270,8 +270,8 @@ input:required:invalid, select:required:invalid {
 }
 
 .btn-primary {
-    --bs-btn-bg: var(--vinhoclaro) !important;
-    --bs-btn-border-color: var(--vinhoescuro) !important;
+    --bs-btn-bg: var(--bopeMain) !important;
+    --bs-btn-border-color: var(--bopeMainDark) !important;
     --bs-btn-color: var(--off-white) !important;
     --bs-btn-hover-bg: var(--scarlet) !important;
     --bs-btn-hover-border-color: var(--scarlet) !important;
@@ -358,22 +358,6 @@ input:required:invalid, select:required:invalid {
 }
 
 
-
-/* NOTAS ESTRELA */
-
-.rating-input i {
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #ffc107;
-}
-
-    .rating-input i.bi-star-fill {
-        color: #ffc107;
-    }
-
-
-
-
 /* WIDTH PERSONALIZADO */
 .w-30 {
     width: 30% !important;
@@ -436,5 +420,5 @@ ul, li {
 }
 
 .required {
-    border: 1px solid var(--vinhoclaro);
+    border: 1px solid var(--bopeMain);
 }

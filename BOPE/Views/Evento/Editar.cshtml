@@ -1,0 +1,66 @@
+﻿@using Z1.Model.AgendaInterna
+@model EventoModel
+
+@{
+    ViewData["Title"] = "Editar Evento";
+}
+
+<div class="row justify-content-end">
+    <div class="col justify-content-end text-end">
+        <div class="col-12">
+            <h3 class="text-secondary text-uppercase text-sm-start text-center mt-2">Editar Evento</h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="">
+        <div class="">
+            <form id="FormEdicao" method="post" asp-action="Editar" asp-controller="Evento">
+                <div class="modal-body">
+                    <div class="row">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="col-6">
+                            <label asp-for="Descricao" class="form-label"></label>
+                            <input type="text" asp-for="Descricao" class="form-control" />
+                        </div>
+
+                        <div class="col-6">
+                            <label asp-for="SetorId" class="form-label"></label>
+                            <select type="text" asp-for="SetorId" class="form-control">
+                                @await Component.InvokeAsync("DropSetores", new { selecionado = Model.SetorId })
+                            </select>
+                        </div>
+
+                        <div class="col-4">
+                            <label asp-for="DataInicio" class="form-label"></label>
+                            <input type="date" asp-for="DataInicio" class="form-control" />
+                        </div>
+
+                        <div class="col-4">
+                            <label asp-for="Inicio" class="form-label"></label>
+                            <input type="time" asp-for="Inicio" class="form-control" />
+                        </div>
+
+                        <div class="col-4">
+                            <label asp-for="Fim" class="form-label"></label>
+                            <input type="time" asp-for="Fim" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                @await Component.InvokeAsync("FormFooter", new { action = "Index", controller = "Agenda" })
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        $(document).on('submit', '#FormEdicao', function(e) {
+            e.preventDefault();
+            var form = $(this);
+            var url = form.attr('action');
+            fn_submit4(e, form.attr("id"), '@Url.Action("Editar", "Evento")', this)
+        });
+    </script>
+}

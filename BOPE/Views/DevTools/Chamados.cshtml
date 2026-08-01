@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Chamados";
+}
+
+<div class="row justify-content-end">
+    <div class="col justify-content-end text-end">
+        <form class="" id="pesquisar">
+            <div class="row justify-content-between">
+                <div class="col-6 col-sm-3 col-xl">
+                    <label for="Mes" class="form-label-sm w-100 text-start">Bairro</label>
+                    <select name="Mes" class="form-select form-select-sm w-100">
+                        <option selected value="">Mês</option>
+                        @await Component.InvokeAsync("DropMeses")
+                    </select>
+                </div>
+                <div class="col-12 col-xl-4 d-flex justify-content-between mt-3 mt-xl-0">
+                    <button type="submit" class="btn btn-primary btn-sm w-30 mt-auto">
+                        <i class="fa-solid fa-magnifying-glass"></i>&nbsp; Pesquisar
+                    </button>
+                    <a role="button" class="btn btn-success btn-sm w-30 mt-auto" asp-action="Chamado" asp-controller="DevTools">
+                        <i class="fa-solid fa-user-plus"></i>&nbsp; NOVO
+                    </a>
+                    <a asp-controller="Menu" asp-action="Configuracoes" class="btn btn-secondary btn-sm w-30 mt-auto">
+                        <i class="fa-solid fa-reply"></i>&nbsp;
+                        Voltar
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+<div id="tabela-pessoas" class="col-12 table-responsive table-responsive-sm">
+</div>
+
+<div id="area-modal"></div>
+
+@section Scripts {
+    <script>
+        $('#pesquisar').on('submit', function (e) {
+            e.preventDefault()
+            carregarTabela(1);
+        });
+
+        $(document).ready(function (){
+            carregarTabela(1);
+        })
+
+        function carregarTabela(pagina = 1) {
+            const titulo = $('#NomeCompleto').val();
+
+            $.ajax({
+                url: '/DevTools/Listar',
+                type: 'POST',
+                dataType: 'html',
+                data: $('#pesquisar').serialize(),
+
+                beforeSend: function () {
+                },
+
+                success: function (resultado) {
+                    $("#tabela-pessoas").html(resultado);
+                },
+
+                complete: function () {
+                },
+
+                error: function () {
+                }
+            });
+        }
+
+        $(document).on('click', '.btn-deletar', function (e) {
+            fn_deletar(e, this, '@Url.Action("DeletarUsuario", "Usuario")')
+        });
+
+    </script>
+}
+

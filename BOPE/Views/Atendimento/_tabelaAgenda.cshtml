@@ -1,0 +1,202 @@
+﻿@model List<PacienteConsultaModel>
+
+@{
+    var prof = this.User.ObterUsuario();
+    string telefoneDestino = "5521968108888";
+    var especialidades = Model
+        .SelectMany(x => x.Consultas)
+        .GroupBy(c => c.EspecialidadeID)
+        .Select(g => new EspecialidadeModel
+        {
+            ID = g.Key,
+            Descricao = g.First().Especialidade
+        });
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 table-responsive">
+        <table class="table">
+            <thead>
+                <tr class="border-bottom-1">
+                    <td class="text-center align-middle fw-bold"></td>
+                    <td class="text-center align-middle fw-bold">Paciente</td>
+                    <td class="text-center align-middle fw-bold">Consulta</td>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider">
+                @foreach (var especialidade in especialidades.ToList())
+                {
+                    <tr>
+                        <td colspan="99" class="fs-5 fw-bold text-center py-3 table-secondary table-group-divider">
+                            @especialidade.Descricao
+                        </td>
+                    </tr>
+                    @foreach (var paciente in Model
+                                            .Where(p => p.Consultas.Any(c => c.EspecialidadeID == especialidade.ID))
+                                            .Distinct())
+                    {
+                        <tr class="border-bottom-1 py-auto">
+                            <td class="align-middle">
+                                <div class="d-flex gap-1 justify-content-center flex-wrap">
+                                    <a asp-action="Edicao"
+                                       asp-controller="Atendimento"
+                                       asp-route-id="@paciente.PacienteID"
+                                       class="btn btn-secondary btn-sm"
+                                       title="Editar">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                </div>
+                            </td>
+                            <td class="align-middle col-2">
+                                <ul class="list-unstyled">
+                                    <li>@paciente.NomeCompleto</li>
+                                    <li>@paciente.GeneroTxt</li>
+                                    <li>@paciente.DataNascimento?.CalcularIdadeString() (@paciente.DataNascimento.DataParaDDMMYYYY())</li>
+                                    <li>@paciente.Telefone.FormatarTelefone()</li>
+                                </ul>
+                            </td>
+                            <td class="text-center align-middle">
+                                <table class="table table-borderless">
+                                    <thead>
+                                        <tr>
+                                            <td class="text-center align-middle fw-bold col-2">Data</td>
+                                            <td class="text-center align-middle fw-bold col-2">Especialidade</td>
+                                            <td class="text-center align-middle fw-bold col-2">Situação</td>
+                                            <td class="text-center align-middle fw-bold col-2">Observação</td>
+                                            <td class="text-center align-middle fw-bold col-4">Ações</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var atendimento in paciente.Consultas.OrderBy(c => c.DataAtendimento))
+                                        {
+                                            string mensagem = $@"*Consulta Agendada*
+*Especialidade*: {atendimento.Especialidade}
+*Horário*: {atendimento.DataAtendimento:HH:mm}
+*Paciente*: {paciente.NomeCompleto}
+*Gênero*: {paciente.Genero}
+*Telefone*: {paciente.Telefone.FormatarTelefone()}
+*Idade*: {paciente.DataNascimento?.CalcularIdadeString()}
+*Obs*: {atendimento.Observacao}";
+
+                                            var url = "https://wa.me/" + telefoneDestino + "?text=" + Uri.EscapeDataString(mensagem);
+
+                                            <tr>
+                                                <td class="text-center align-middle">
+                                                    @atendimento.DataAtendimento?.ToString("dd/MM HH:mm")
+                                                </td>
+                                                <td class="align-middle">
+                                                    @atendimento.Especialidade
+                                                </td>
+                                                <td class="text-center align-middle">
+                                                    @atendimento.Situacao
+                                                </td>
+                                                <td class="align-middle">
+                                                    Obs: @atendimento.Observacao
+                                                </td>
+                                                <td class="text-center align-middle">
+                                                    <div class="d-flex gap-1 justify-content-center flex-wrap">
+                                                        <a href="@url"
+                                                           target="_blank"
+                                                           class="btn btn-green btn-sm"
+                                                           title="Compartilhar no Whatsapp">
+                                                            <i class="fa-solid fa-share-from-square"></i>
+                                                        </a>
+                                                        @if (atendimento.SituacaoID == "R" || atendimento.SituacaoID == "C")
+                                                        {
+                                                            <form id="form-confirmar-@atendimento.ID">
+                                                                <input type="hidden" name="ID" value="@atendimento.ID" />
+                                                                <input type="hidden" name="SituacaoID" value="F" />
+
+                                                                <button type="submit"
+                                                                        class="btn btn-green btn-sm btn-confirmar"
+                                                                        title="Concluir atendimento">
+                                                                    <i class="fa-solid fa-clipboard-check"></i>
+                                                                </button>
+                                                            </form>
+
+                                                            <button type="button"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#modalCancelar-@atendimento.ID"
+                                                                    class="btn btn-warning btn-sm btn-cancelar"
+                                                                    title="Cancelar atendimento">
+                                                                <i class="fa-solid fa-file-circle-xmark"></i>
+                                                            </button>
+                                                        }
+
+                                                        <form id="form-deletar-@atendimento.ID">
+                                                            <input type="hidden" name="ID" value="@atendimento.ID" />
+
+                                                            <button type="submit"
+                                                                    class="btn btn-danger btn-sm btn-deletar"
+                                                                    title="Deletar">
+                                                                <i class="fas fa-trash-can"></i>
+                                                            </button>
+                                                        </form>
+
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+
+                                @foreach (var atendimento in paciente.Consultas.OrderBy(a => a.DataAtendimento))
+                                {
+                                    <!-- Modal Cancelar -->
+                                    <div class="modal fade" id="modalCancelar-@atendimento.ID" tabindex="-1" aria-labelledby="modalTipoLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h3 class="modal-title">
+                                                        CANCELAR ATENDIMENTO
+                                                    </h3>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <form method="post" id="form-cadastro-@atendimento.ID">
+                                                    <div class="modal-body">
+                                                        <div class="row mb-3">
+                                                            <div class="col">
+                                                                <input type="hidden" name="ID" value="@atendimento.ID">
+                                                                <div>
+                                                                    <label for="SituacaoID">Motivo</label>
+                                                                    <select class="form-select form-select-sm" name="SituacaoID">
+                                                                        <option value="A">Pessoa Ausente</option>
+                                                                        <option value="J">Justificado</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div>
+                                                                    <label for="Observacao">Descrição</label>
+                                                                    <input type="text" class="form-control" name="Observacao">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <div class="row mb-3">
+                                                            <div class="col-auto">
+                                                                <button type="button" id="btnSalvar-@atendimento.ID" class="btn btn-success btn-sm btn-salvar">
+                                                                    <i class="fa-solid fa-floppy-disk"></i>&nbsp;
+                                                                    Salvar
+                                                                </button>
+                                                            </div>
+                                                            <div class="col-auto">
+                                                                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal" aria-label="Close">
+                                                                    <i class="fa-solid fa-reply"></i>&nbsp;
+                                                                    Sair
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

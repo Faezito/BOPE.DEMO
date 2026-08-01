@@ -1,0 +1,72 @@
+﻿@model DevToolsChamadoModel
+
+@{
+    ViewData["Title"] = "Novo Chamado";
+}
+
+<div class="d-none d-sm-inline">
+    @await Component.InvokeAsync("TopoMenus", new { menu = "Novo Chamado", rota = @Url.Action("Login", "Home") })
+</div>
+
+<hr class="mb-4" />
+
+<form method="post" id="form-cadastro" enctype="multipart/form-data">
+    <div class="row justify-content-center">
+        <div class="col-10">
+
+            <div class="row mb-3 gy-3">
+                <div class="col-12">
+                    <label asp-for="titulo" class="form-label">Título</label>
+                    <input type="text" asp-for="titulo" class="form-control">
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="descricao" class="form-label">Descrição</label>
+                    <textarea type="text" class="form-control" asp-for="descricao" placeholder="Relate o problema">
+                        </textarea>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="prioridade" class="form-label">Tipo</label>
+                    <select asp-for="prioridade" class="form-select" required>
+                        <option selected value="">SELECIONE</option>
+                        <option class="text-danger" value="1">Alta (Impossibilita a operação/trabalho)</option>
+                        <option class="text-warning" value="2">Média (Afeta alguns usuários/situações, mas dá para "tapear")</option>
+                        <option class="text-secondary" value="3">Baixa (dúvidas, defeitos visuais/alinhamento, não impede a operação)</option>
+                    </select>
+                </div>
+
+                @if (Model.id.HasValue)
+                {
+                    <div class="col-12">
+                        <label asp-for="status" class="form-label">Situação</label>
+                        <select asp-for="status" class="form-select" required>
+                            <option selected value="">SELECIONE</option>
+                            <option class="text-danger" value="1">Aberto</option>
+                            <option class="text-warning" value="2">Em atendimento</option>
+                            <option class="text-secondary" value="3">Fechado com Sucesso</option>
+                            <option class="text-secondary" value="4">Fechado sem Sucesso</option>
+                        </select>
+                    </div>
+                }
+                else
+                {
+                    <input type="hidden" value="1" asp-for="status" />
+                }
+            </div>
+        </div>
+    </div>
+
+    @await Component.InvokeAsync("FormFooter", new { action = "Index", controller = "Menu" })
+
+</form>
+
+@section Scripts {
+    <script>
+        $('#btnSalvar').on('click', async function (evt) {
+            evt.preventDefault();
+            fn_submit4(evt, 'form-cadastro', '@Url.Action("Cadastro", "DevTools")', btnSelector = '#btnSalvar')
+        });
+    </script>
+}
+

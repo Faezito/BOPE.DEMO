@@ -1,0 +1,56 @@
+﻿@model DevToolsUpdateModel
+
+@{
+    var titulo = "Nova atualização";
+    ViewData["Title"] = titulo;
+}
+
+<div class="row justify-content-end">
+    <div class="col text-start">
+        <h5 class="text-uppercase">@titulo</h5>
+    </div>
+    <div class="col-auto text-end">
+        <a asp-controller="Menu" asp-action="Configuracoes" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-reply"></i>&nbsp;
+            Voltar
+        </a>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+<form method="POST" id="form-cadastro">
+    <input type="hidden" asp-for="id" />
+
+    <div class="row d-flex mb-3 gy-3">
+        <div class="col-12 col-sm-6">
+            <label asp-for="titulo" class="form-label">Título</label>
+            <input type="text" asp-for="titulo" placeholder="Titulo" class="form-control" />
+        </div>
+
+        <div class="col-12 col-sm-6">
+            <label asp-for="titulo" class="form-label">Data</label>
+            <input type="date" asp-for="dataAtualizacao" class="form-control" />
+        </div>
+    </div>
+
+    <div class="col-12">
+        <textarea id="summernote" asp-for="texto"></textarea>
+    </div>
+
+    @await Component.InvokeAsync("FormFooter", new { controller = "Menu", action = "Configuracoes" })
+</form>
+
+
+@section Scripts {
+    <script src="~/lib/summernote/summernote-bs5.min.js"></script>
+    <script>
+        $(document).on('click', '#btnSalvar',  function (evt) {
+            fn_submit4(evt, 'form-cadastro', '@Url.Action("CadastrarAtualizacao", "DevTools")', btnSelector = '#btnSalvar')
+        });
+
+        $(document).ready(function() {
+          $('#summernote').summernote();
+        });
+    </script>
+}

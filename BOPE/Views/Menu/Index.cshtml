@@ -1,0 +1,181 @@
+﻿@{
+    ViewData["Title"] = "Menu";
+
+    List<UsuarioModel> aniversariantes = ViewBag.aniversariantes;
+}
+
+<div class="container-fluid">
+    @if (this.User.GetSenhaTemp())
+    {
+        @await Html.PartialAsync("_alertaTrocarSenha")
+    }
+
+    <div class="row justify-content-center gap-3 gy-4 mb-5">
+
+        <!-- CADASTRO INTERESSADO -->
+        @if (this.User.GetUserTipoId() != 12)
+        {
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-action="Cadastro" asp-controller="Interessado">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1 class="text-success-emphasis">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </h1>
+                            <h6 class="card-title menu-item-title text-uppercase mt-auto text-secondary">NOVO INTERESSADO</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        <!-- CESTA BÁSICA -->
+        @if (this.User.GetUserTipoId() < 5)
+        {
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-controller="Menu" asp-action="CestaBasica">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1 class="text-warning">
+                                <i class="fa-solid fa-basket-shopping"></i>
+                            </h1>
+                            <h6 class="card-title text-uppercase mt-3 text-secondary">CESTA BÁSICA</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+
+        <!-- RELATÓRIOS -->
+        @if (this.User.GetUserTipoId() < 5)
+        {
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-action="Relatorios" asp-controller="Menu">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1 class="text-danger-emphasis"><i class="fa-solid fa-chart-pie"></i></h1>
+                            <h6 class="card-title text-uppercase mt-3 text-secondary">RELATÓRIOS</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-action="MovimentacoesFinanceiras" asp-controller="Financeiro">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1 class="text-success-emphasis"><i class="fa-solid fa-money-bill-transfer"></i></h1>
+                            <h6 class="card-title text-uppercase mt-3 text-secondary">FINANCEIRO</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+
+
+        <!-- ATENDIMENTOS -->
+        @if (this.User.GetUserTipoId() < 5 || this.User.GetUserTipoId() == 15)
+        {
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-action="Index" asp-controller="Atendimento">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1 class="text-success">
+                                <i class="fa-solid fa-hands-holding-child"></i>
+                            </h1>
+                            <h6 class="card-title text-uppercase mt-3 text-secondary">ATENDIMENTOS</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+
+
+        <!-- PROFESSOR -->
+        @if (this.User.GetUserTipoId() < 6)
+        {
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-action="ChamadaEmCasa" asp-controller="Professor">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1 class="text-primary-emphasis"><i class="fa-solid fa-graduation-cap"></i></h1>
+                            <h6 class="card-title text-uppercase mt-3 text-secondary">PROFESSOR</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Aula -->
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-action="Agenda" asp-controller="Professor">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1 class="text-primary">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </h1>
+                            <h6 class="card-title text-uppercase mt-auto text-secondary">AGENDA DE ESTUDO</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        <!-- AGENDA -->
+        @if (this.User.GetUserTipoId() < 6 || this.User.GetUserTipoId() == 12)
+        {
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-action="Index" asp-controller="Agenda">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1 class="text-primary-emphasis">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </h1>
+                            <h6 class="card-title text-uppercase mt-3 text-secondary">AGENDA</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+
+
+        <!-- CADASTROS -->
+        @if (this.User.GetUserTipoId() < 5)
+        {
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-action="Cadastros" asp-controller="Menu">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1 class="text-secondary"><i class="fa-solid fa-file-lines"></i></h1>
+                            <h6 class="card-title text-uppercase mt-3 text-secondary">Cadastros</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+
+        <!-- CONFIGURAÇÕES -->
+        @if (this.User.GetUserTipoId() == -1)
+        {
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <a asp-action="Configuracoes" asp-controller="Menu">
+                    <div class="card card-menu shadow py-3" style="min-width: 11rem; height: 10rem">
+                        <div class="card-body text-center">
+                            <h1><i class="fa-solid fa-gear"></i></h1>
+                            <h6 class="card-title text-uppercase mt-3 text-secondary">Configurações</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+
+
+
+    @await Html.PartialAsync("_aniversariantes", aniversariantes)
+</div>
+

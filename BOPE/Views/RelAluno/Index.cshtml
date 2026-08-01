@@ -1,0 +1,200 @@
+﻿@model DashboardAlunoModel
+
+@{
+    string titulo = "Relatório de Alunos";
+    ViewData["Title"] = titulo;
+}
+
+
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+    <strong>AVISO: </strong> Este relatório ainda está em fase de testes, e pode conter erros. Caso encontre algum, por favor, abra um chamado de suporte informando o erro, <a asp-action="Chamado" asp-controller="DevTools" target="_blank">clicando aqui</a>.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+
+<div class="row justify-content-end">
+    <div class="row justify-content-end">
+        <div class="col justify-content-end text-end">
+
+            <form class="" id="pesquisar" method="post">
+                <div class="row justify-content-between">
+                    <div class="col-12 col-md-6 mb-3 mb-md-0 mt-auto">
+                        <h4 class="text-uppercase text-center text-lg-start mt-auto mb-0">@titulo</h4>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="row justify-content-end">
+                            @* <div class="col-12 col-md-6 d-flex justify-content-end gap-2 mt-3 mt-xl-0">
+                                <div class="col-6 col-xl-auto">
+                                    <label name="mes" class="form-label text-start w-100 w-sm-auto">Mês</label>
+                                    <select name="mes" class="form-select form-select-sm w-100 w-sm-auto">
+                                        @await Component.InvokeAsync("DropMeses")
+                                    </select>
+                                </div>
+                                <div class="col-6 col-xl-auto">
+                                    <label name="ano" class="form-label text-start w-100 w-sm-auto">Ano</label>
+                                    <select name="ano" class="form-select form-select-sm w-100 w-sm-auto">
+                                        @await Component.InvokeAsync("DropAnos", new { anoInicio = 2015 })
+                                    </select>
+                                </div>
+                            </div> *@
+
+                            <div class="col-12 col-md-6 col-lg-5 d-flex justify-content-end gap-2 mt-3 mt-xl-0">
+                                @* <button type="submit" class="btn btn-primary btn-sm w-100 w-lg-auto mt-auto">
+                                    <i class="fa-solid fa-magnifying-glass"></i>&nbsp; Pesquisar
+                                </button> *@
+                                <a asp-controller="Menu" asp-action="Relatorios" class="btn btn-secondary btn-sm w-100 w-md-auto mt-auto">
+                                    <i class="fa-solid fa-reply"></i>&nbsp;
+                                    Voltar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<hr class="my-3" />
+
+<div id="body"></div>
+
+
+
+
+<!-- Modal Ajuda -->
+<div class="modal modal-lg fade" id="modalAjuda" tabindex="-1" aria-labelledby="modalAjudaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    Ajuda
+                </h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="fs-7">Esta página serve para visualizar a situação dos participantes do projeto Cesta Básica, e registrar as entregas efetuadas.</p>
+                <section class="border-bottom mb-3">
+                    <h5>
+                        Visualizar no Google Maps
+                        <button type="button" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </button>
+                    </h5>
+                    <p class="fs-7">
+                        Em todo o sistema, este botão serve para visualizar o endereço da pessoa no Google Maps.
+                    </p>
+                </section>
+
+                <section class="border-bottom mb-3">
+                    <h5>
+                        Organização
+                    </h5>
+                    <p>
+                        Esta página se divide em 4 seções:
+                    </p>
+                    <ul>
+                        <li><b>Podem receber cesta</b> - Pessoas que tiveram 4 presenças no mês, e estão aptas para receber a cesta básica.</li>
+                        <li><b>Cestas Entregues</b> - Relatório de Cestas que JÁ foram entregues.</li>
+                        <li><b>Não podem receber cesta</b> - Pessoas que ainda não atingiram o mínimo de presenças para receber a cesta básica.</li>
+                        <li><b>Desclassificados</b> - Relatório de pessoas que foram desclassificadas do projeto, por terem mais de 3 faltas no mês.</li>
+                    </ul>
+                </section>
+
+                <section class="border-bottom mb-3">
+                    <h5>
+                        Entrega de Cesta
+                    </h5>
+                    <p>
+                        O clicar em uma das pessoas da tabela <i class="text-primary">PODEM RECEBER CESTA</i>, um balão abrirá, permitindo que seja registrada a saída da cesta básica.
+                        Basta preencher com a Data e Hora da entrega, e qual tipo de cesta foi entregue, para que o sistema contabilize e dê baixa no estoque. <br />
+                    </p>
+
+                    @if (this.User.GetUserTipoId() < 3)
+                    {
+                        <p class="fw-light">
+                            Você, administrador ou similar, pode cadastrar manualmente quem foi que entregou a cesta, basta selecionar a pessoa. <br />
+                            <i class="text-danger">Esta opção só é visível para administradores, para baixas manuais, caso o responsável pela entrega esqueça ou não consiga dar baixa no momento.</i>
+                        </p>
+                    }
+                </section>
+
+                <section class="border-bottom mb-3">
+                    <h5>
+                        Deletar
+                        <button type="button" class="btn btn-danger btn-sm w-auto">
+                            <i class="fas fa-trash-can"></i>
+                        </button>
+                    </h5>
+                    <p class="fs-7">O botão de Lixeira ao lado da cesta, assim como em todo o sistema, significa DELETAR, permitindo que você <b class="text-danger">delete a cesta </b>.</p>
+                    <p class="fw-bold text-warning-emphasis">
+                        ATENÇÃO. Este botão não serve para retirar itens do estoque, ele DELETA A CESTA. Para remover itens do estoque, use o botão de EDIÇÃO (Lápis).
+                    </p>
+                </section>
+
+                <section class="border-bottom mb-3">
+                    <h6>
+                        Descrição - é o Nome da Cesta Básica, para identificá-la.
+                    </h6>
+                    <h6>
+                        Itens - Listagem de itens que compõe a cesta.
+                    </h6>
+                    <h6>
+                        Estoque - Quantidade de cestas disponíveis.
+                    </h6>
+                    <h6>
+                        Estoque Mínimo - Quantidade mínima de cestas para o sistema alertar a necessidade de repor o estoque.
+                    </h6>
+
+                </section>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="~/lib/echarts/echarts.min.js"></script>
+<script src="~/js/graficos/graficos.estilo.js"></script>
+<script src="~/js/graficos/graficos.pizza.js"></script>
+<script src="~/js/graficos/graficos.piramide.js"></script>
+<script src="~/js/graficos/graficos.barra.js"></script>
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            $("#pesquisar").submit();
+        })
+
+        $(document).on('submit', '#pesquisar', function(evt){
+            evt.preventDefault();
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("Pesquisar","RelAluno")',
+                dataType: 'html',
+                data: $('#pesquisar').serialize(),
+
+                success: function (resultado) {
+                    $('#body').html(resultado);
+                },
+
+                complete: function () {
+                    iniciarGrafico_barra('grafico-situacao', 'Proporção de Alunos \n Por Situação')
+                    iniciarGrafico_piramide_populacional('grafico-piramide-faixa', 'Proporção de Alunos \n por Gênero e Faixa Etária')
+                    iniciarGrafico_pizza_qtd('grafico-status-civil', 'Proporção de Alunos \n por Status Civil')
+                    iniciarGrafico_pizza_qtd('grafico-cestas', 'Proporção de Alunos \n que recebem Cestas Básicas')
+                    iniciarGrafico_barra('grafico-projeto', 'Proporção de Alunos \n por Projeto de Indicação')
+                    iniciarGrafico_pizza_qtd('grafico-estuda-em-casa', 'Proporção de Alunos \n que estudam em Casa')
+                    iniciarGrafico_barra('grafico-estudos', 'Proporção de Alunos \n por Estudo Bíblico')
+                },
+            })
+        })
+
+    </script>
+
+
+}
+
+
+
+

@@ -1,0 +1,70 @@
+﻿@model List<DevToolsUpdateModel>
+
+@{
+    string titulo = "Lista de Atualizações";
+
+    ViewData["Title"] = titulo;
+}
+
+<div class="row justify-content-end">
+    <div class="col text-start">
+        <h5 class="text-uppercase">@titulo</h5>
+    </div>
+    <div class="col-auto text-end">
+        <a asp-action="CadastroUpdate" asp-controller="DevTools" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-key"></i>&nbsp; ADICIONAR
+        </a>
+        <a asp-controller="Menu" asp-action="Configuracoes" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-reply"></i>&nbsp;
+            Voltar
+        </a>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+
+<div class="col col-md-6 mx-auto">
+    <table class="table table-striped table-bordered border-light-subtle mb-0">
+        <thead>
+            <tr>
+                <td class="text-center">ID</td>
+                <td class="text-center">Título</td>
+                <td class="text-center">Data</td>
+                <td class="text-center">#</td>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="text-center">@item.id</td>
+                <td class="text-center">@item.titulo</td>
+                <td class="text-center">@item.dataAtualizacao</td>
+                <td class="text-center">
+                    <div class="d-flex gap-1 justify-content-center">
+                        <a type="button" asp-controller="DevTools" asp-action="CadastroUpdate" asp-route-id="@item.id" class="btn btn-secondary btn-sm w-auto">
+                            <i class="fa-solid fa-pencil"></i>
+                        </a>
+                        <form id="form-deletar" class="col-1">
+                            <input type="hidden" name="ID" value="@item.id" />
+
+                            <button type="submit" class="btn btn-danger btn-sm btn-deletar">
+                                <i class="fas fa-trash-can"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>
+
+
+@section Scripts {
+    <script>
+        $(document).on('click', '.btn-deletar', function (e) {
+            fn_deletar(e, this, '@Url.Action("DeletarAtualizacao", "DevTools")')
+        });
+    </script>
+}

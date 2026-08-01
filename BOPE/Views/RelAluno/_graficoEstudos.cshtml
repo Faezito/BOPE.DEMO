@@ -1,0 +1,90 @@
+﻿@model DashboardAlunoModel
+
+@{
+    var graficoCestaBasica = new
+    {
+        xAxis = Model.GraficoCestaBasica.Select(x => x.xAxis).ToList(),
+        series = Model.GraficoCestaBasica.Select(x => x.Total).ToList()
+    };
+    var dadosCestaBasica = Json.Serialize(graficoCestaBasica);
+
+    var graficoProjeto = new
+    {
+        xAxis = Model.GraficoProjeto.Select(x => x.xAxis).ToList(),
+        series = Model.GraficoProjeto.Select(x => x.Total).ToList()
+    };
+    var dadosProjeto = Json.Serialize(graficoProjeto);
+
+    var graficoEstudaEmCasa = new
+    {
+        xAxis = Model.GraficoEstudaEmCasa.Select(x => x.xAxis).ToList(),
+        series = Model.GraficoEstudaEmCasa.Select(x => x.Total).ToList()
+    };
+    var dadosEstudaEmCasa = Json.Serialize(graficoEstudaEmCasa);
+
+    var graficoEstudos = new
+    {
+        xAxis = Model.GraficoEstudos.Select(x => x.xAxis).ToList(),
+        series = Model.GraficoEstudos.Select(x => x.Total).ToList()
+    };
+    var dadosEstudos = Json.Serialize(graficoEstudos);
+
+    var graficoPiramide = new
+    {
+        faixas = Model.GraficoFaixaEtaria.Select(x => x.Faixas).ToList(),
+        homens = Model.GraficoFaixaEtaria.Select(x => x.Homens).ToList(),
+        mulheres = Model.GraficoFaixaEtaria.Select(x => x.Mulheres).ToList()
+    };
+    var dadosEtarios = Json.Serialize(graficoPiramide);
+
+    var graficoStatusCivil = new
+    {
+        xAxis = Model.GraficoStatusCivil.Select(x => x.xAxis).ToList(),
+        series = Model.GraficoStatusCivil.Select(x => x.Total).ToList()
+    };
+    var dadosStatusCivil = Json.Serialize(graficoStatusCivil);
+
+    var graficoSituacao = new
+    {
+        xAxis = Model.GraficoSituacao.Select(x => x.xAxis).ToList(),
+        series = Model.GraficoSituacao.Select(x => x.Total).ToList()
+    };
+    var dadosSituacao = Json.Serialize(graficoSituacao);
+}
+
+<div class="row d-flex justify-content-around">
+    <div id="grafico-projeto" class="col-12 col-md-6"
+         data-chart='@Html.Raw(dadosProjeto)'
+         style="width: 1000px; height: 400px;">
+    </div>
+  
+    <div id="grafico-situacao" class="col-12 col-md-6"
+         data-chart='@Html.Raw(dadosSituacao)'
+         style="width: 1000px; height: 400px;">
+    </div>
+
+    <div id="grafico-piramide-faixa" class="col-12 col-md-6"
+         data-chart='@Html.Raw(dadosEtarios)'
+         style="width: 600px; height: 450px;">
+    </div>
+
+    <div id="grafico-estudos" class="col-12 col-md-6"
+         data-chart='@Html.Raw(dadosEstudos)'
+         style="width: 600px; height: 450px;">
+    </div>
+
+    <div id="grafico-status-civil" class="col-12 col-md-6 mt-4"
+         data-chart='@Html.Raw(dadosStatusCivil)'
+         style="width: 400px; height: 300px;">
+    </div>
+
+    <div id="grafico-cestas" class="col-12 col-md-6 mt-4"
+         data-chart='@Html.Raw(dadosCestaBasica)'
+         style="width: 400px; height: 300px;">
+    </div>
+
+    <div id="grafico-estuda-em-casa" class="col-12 col-md-6 mt-4"
+         data-chart='@Html.Raw(dadosEstudaEmCasa)'
+         style="width: 400px; height: 300px;">
+    </div>
+</div>

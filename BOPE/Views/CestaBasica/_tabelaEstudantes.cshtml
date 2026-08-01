@@ -1,0 +1,203 @@
+﻿@model CestaBasicaEntregaViewModel
+
+<hr class="my-3" />
+
+<div class="row">
+    @* APTOS PARA RECEBER *@
+    <div class="col-12 table-responsive">
+        <table class="table table-borderless table-striped table-hover table-mobile">
+            <thead>
+                <tr>
+                    <td class="text-center fw-bold text-uppercase">Beneficiário</td>
+                    <td class="text-center fw-bold text-uppercase">Telefone</td>
+                    <td class="text-center fw-bold text-uppercase">Presenças</td>
+                    <td class="text-center fw-bold text-uppercase">Faltas</td>
+                    <td class="text-center fw-bold text-uppercase" colspan="2">Endereço</td>
+                </tr>
+            </thead>
+            <tbody class="border-top border-dark">
+                @foreach (var pessoa in Model.Beneficiarios.Where(x => x.Presencas >= 4))
+                {
+                    var enderecoEncoded = Uri.EscapeDataString(pessoa.EnderecoCompleto ?? " ");
+                    var url = $"https://www.google.com/maps/search/?api=1&query={enderecoEncoded}";
+
+                    <tr class="lista-hover table-success">
+                        <td data-id="@pessoa.PessoaID" class="editar">@pessoa.NomeCompleto</td>
+                        <td data-id="@pessoa.PessoaID" class="editar text-center">@pessoa.Telefone.FormatarTelefone()</td>
+                        <td data-id="@pessoa.PessoaID" class="editar text-center">@pessoa.Presencas</td>
+                        <td data-id="@pessoa.PessoaID" class="editar text-center">@pessoa.Faltas</td>
+                        <td data-id="@pessoa.PessoaID" class="editar">
+                            <span>
+                                @pessoa.EnderecoReduzido
+                            </span>
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-green btn-sm w-auto" data-bs-toggle="modal" data-bs-target="#modalWhatsapp">
+                                <i class="fa-solid fa-share-from-square"></i>
+                            </button>
+                            <a href="@url" target="_blank" class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </a>
+                            <!-- MODAL COMPARTILHAMENTO -->
+                            <div class="modal fade" id="modalWhatsapp" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Compartilhar</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <form id="form-whatsapp" class="form" method="post">
+                                                    <input type="hidden" id="nomeEstudante" value="@pessoa.NomeCompleto" />
+                                                    <input type="hidden" id="enderecoEstudante" value="@($"{pessoa.EnderecoReduzido}" ?? "*Sem endereço cadastrado*")" />
+                                                    <input type="hidden" id="enderecoMaps" value="@url" />
+
+                                                    <label for="telefoneDestino" class="form-label w-auto">Telefone Destino (Digite apenas números, com DDD. Exemplo: 21965584777)</label>
+                                                    <input type="text" class="form-control form-control-sm" id="telefoneDestino" name="telefoneDestino" />
+                                                    <button type="submit" class="btn btn-primary mt-3">Enviar</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                }
+
+
+                @foreach (var pessoa in Model.Beneficiarios.Where(x => x.Presencas < 4 && x.Faltas < 3))
+                {
+                    var enderecoEncoded = Uri.EscapeDataString(pessoa.EnderecoCompleto ?? " ");
+                    var url = $"https://www.google.com/maps/search/?api=1&query={enderecoEncoded}";
+
+                    <tr class="">
+                        <td data-id="@pessoa.PessoaID" class="">@pessoa.NomeCompleto</td>
+                        <td data-id="@pessoa.PessoaID" class="text-center">@pessoa.Telefone.FormatarTelefone()</td>
+                        <td data-id="@pessoa.PessoaID" class="text-center">@pessoa.Presencas</td>
+                        <td data-id="@pessoa.PessoaID" class="text-center">@pessoa.Faltas</td>
+                        <td data-id="@pessoa.PessoaID" class="">
+                            <span>
+                                @pessoa.EnderecoReduzido
+                            </span>
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-green btn-sm w-auto" data-bs-toggle="modal" data-bs-target="#modalWhatsapp">
+                                <i class="fa-solid fa-share-from-square"></i>
+                            </button>
+                            <a href="@url" target="_blank" class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </a>
+                            <!-- MODAL COMPARTILHAMENTO -->
+                            <div class="modal fade" id="modalWhatsapp" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Compartilhar</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <form id="form-whatsapp" class="form" method="post">
+                                                    <input type="hidden" id="nomeEstudante" value="@pessoa.NomeCompleto" />
+                                                    <input type="hidden" id="enderecoEstudante" value="@($"{pessoa.EnderecoReduzido}" ?? "*Sem endereço cadastrado*")" />
+                                                    <input type="hidden" id="enderecoMaps" value="@url" />
+
+                                                    <label for="telefoneDestino" class="form-label w-auto">Telefone Destino (Digite apenas números, com DDD. Exemplo: 21965584777)</label>
+                                                    <input type="text" class="form-control form-control-sm" id="telefoneDestino" name="telefoneDestino" />
+                                                    <button type="submit" class="btn btn-primary mt-3">Enviar</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+    @* DESCLASSIFICADOS *@
+    <div class="col-12 table-responsive">
+        <table class="table table-responsive table-borderless table-mobile mt-5 table-danger">
+            <thead>
+                <tr>
+                    <td class="text-center fw-bold text-uppercase fs-5" colspan="99">DESCLASSIFICADOS</td>
+                </tr>
+                <tr>
+                    <td class="text-center fw-bold text-uppercase">Beneficiário</td>
+                    <td class="text-center fw-bold text-uppercase">Telefone</td>
+                    <td class="text-center fw-bold text-uppercase">Endereço</td>
+                    <td class="text-center fw-bold text-uppercase">Faltas</td>
+                </tr>
+            </thead>
+            <tbody class="border-top border-dark">
+                @foreach (var pessoa in Model.Desclassificados)
+                {
+                    <tr>
+                        <td class="">@pessoa.NomeCompleto</td>
+                        <td class="text-center">@pessoa.Telefone.FormatarTelefone()</td>
+                        <td class="">@pessoa.EnderecoReduzido</td>
+                        <td class="text-center">@pessoa.Faltas</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @* ENTREGUES *@
+    <div class="col-12 table-responsive">
+        <table class="table table-borderless table-hover table-mobile table-info">
+            <thead>
+                <tr>
+                    <td class="text-center fw-bold text-uppercase fs-5" colspan="99">ENTREGUES</td>
+                </tr>
+                <tr>
+                    <td class="text-center fw-bold text-uppercase">Beneficiário</td>
+                    <td class="text-center fw-bold text-uppercase">Telefone</td>
+                    <td class="text-center fw-bold text-uppercase">Endereço</td>
+                    <td class="text-center fw-bold text-uppercase">Data</td>
+                    <td class="text-center fw-bold text-uppercase">#</td>
+                </tr>
+            </thead>
+            <tbody class="border-top border-dark">
+                @foreach (var pessoa in Model.Entregues)
+                {
+                    var enderecoEncoded = Uri.EscapeDataString(pessoa.EnderecoCompleto ?? " ");
+                    var url = $"https://www.google.com/maps/search/?api=1&query={enderecoEncoded}";
+
+                    <tr class=" table-info">
+                        <td data-id="@pessoa.PessoaID">@pessoa.NomeCompleto</td>
+                        <td data-id="@pessoa.PessoaID" class="text-center">@pessoa.Telefone.FormatarTelefone()</td>
+                        <td data-id="@pessoa.PessoaID">
+                            <span>
+                                @pessoa.EnderecoReduzido
+                            </span>
+                        </td>
+                        <td>
+                            Entregue em: @pessoa.DataEntrega?.ToString("dd/MM/yyyy") por @pessoa.Entregador
+                        </td>
+                        <td>
+                            <form id="form-deletar" class="col-1">
+                                <input type="hidden" name="ID" value="@pessoa.ID" />
+
+                                <button type="submit" class="btn btn-danger btn-sm btn-deletar">
+                                    <i class="fas fa-trash-can"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

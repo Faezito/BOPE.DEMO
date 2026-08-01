@@ -1,0 +1,261 @@
+﻿@model List<CestaBasicaModel>
+
+@{
+    ViewData["Title"] = "Entrega de Cesta Básica";
+}
+
+<div class="row justify-content-end">
+    <div class="row justify-content-end">
+        <div class="col justify-content-end text-end">
+
+            <form class="" id="pesquisar" method="post">
+                <div class="row justify-content-between">
+                    <div class="col-12">
+                        <h4 class="text-uppercase text-center text-lg-start">ENTREGA DE CESTAS BÁSICAS</h4>
+                    </div>
+                    <div class="col-12">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-lg-7 d-flex gap-2 mt-3 mt-xl-0">
+                                <div class="col">
+                                    <label name="colaborador" class="form-label-sm w-100 text-start">Tipo</label>
+                                    <select name="colaborador" class="form-select form-select-sm w-100">
+                                        <option selected value="false">Estudante</option>
+                                        <option value="true">Colaborador</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-lg-5 d-flex gap-2 mt-3 mt-xl-0">
+                                <button type="submit" class="btn btn-primary btn-sm w-100 mt-auto">
+                                    <i class="fa-solid fa-magnifying-glass"></i>&nbsp; Pesquisar
+                                </button>
+                                <button type="button" class="btn btn-warning btn-sm w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#modalAjuda">
+                                    <i class="fa-solid fa-question"></i>&nbsp; AJUDA
+                                </button>
+                                <a asp-controller="Menu" asp-action="CestaBasica" class="btn btn-secondary btn-sm w-100 mt-auto">
+                                    <i class="fa-solid fa-reply"></i>&nbsp;
+                                    Voltar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+<div class="row">
+    <div class="col-12 col-lg-8 mx-auto mb-5">
+        <div class="card text-bg-light">
+            <div class="card-header">Ajuda</div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <td class="bg-success col-1"></td>
+                        <td class="ps-3">Alunos aptos a receber a cesta básica, mas ainda não receberam. (possuem 4 ou mais presenças no mês)</td>
+                    </tr>
+                    <tr>
+                        <td class="bg-secondary-subtle col-1"></td>
+                        <td class="ps-3">Alunos que participam do programa, mas ainda não estão aptos a receberem a cesta básica (ainda não atingiram as 4 presenças no mês)</td>
+                    </tr>
+                    <tr>
+                        <td class="bg-info col-1"></td>
+                        <td class="ps-3">Alunos que participam do programa, e JÁ RECEBERAM a cesta básica este mês.</td>
+                    </tr>
+                    <tr>
+                        <td class="bg-danger col-1"></td>
+                        <td class="ps-3">Alunos desclassificados do programa cesta básica por faltarem em 3 ou mais aulas em um mês.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4 mx-auto mb-5">
+        <div class="card text-bg-light">
+            <div class="card-header">Estoque de Cestas Básicas</div>
+            <div class="card-body">
+                <table class="table">
+                    @foreach (var cesta in Model)
+                    {
+                        <tr>
+                            <td class="">@cesta.Descricao</td>
+                            <td class="p-1 text-center align-middle">
+                                @cesta.Quantidade
+                                @if (cesta.Quantidade <= cesta.EstoqueMin)
+                                {
+                                    <span data-bs-toggle="tooltip"
+                                          data-bs-placement="left"
+                                          data-bs-title="@($"Atenção! Seu estoque deste cesta está baixo, estoque mínimo: {cesta.EstoqueMin}")">
+                                        <i class="fa-solid fa-circle-exclamation text-danger"></i>
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="tabela-cesta" class="col-12"></div>
+
+<!-- Modal Ajuda -->
+<div class="modal modal-lg fade" id="modalAjuda" tabindex="-1" aria-labelledby="modalAjudaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    Ajuda
+                </h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="fs-7">Esta página serve para visualizar a situação dos participantes do projeto Cesta Básica, e registrar as entregas efetuadas.</p>
+                <section class="border-bottom mb-3">
+                    <h5>
+                        Visualizar no Google Maps
+                        <button type="button" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </button>
+                    </h5>
+                    <p class="fs-7">
+                        Em todo o sistema, este botão serve para visualizar o endereço da pessoa no Google Maps.
+                    </p>
+                </section>
+
+                <section class="border-bottom mb-3">
+                    <h5>
+                        Organização
+                    </h5>
+                    <p>
+                        Esta página se divide em 4 seções:
+                    </p>
+                    <ul>
+                        <li><b>Podem receber cesta</b> - Pessoas que tiveram 4 presenças no mês, e estão aptas para receber a cesta básica.</li>
+                        <li><b>Cestas Entregues</b> - Relatório de Cestas que JÁ foram entregues.</li>
+                        <li><b>Não podem receber cesta</b> - Pessoas que ainda não atingiram o mínimo de presenças para receber a cesta básica.</li>
+                        <li><b>Desclassificados</b> - Relatório de pessoas que foram desclassificadas do projeto, por terem mais de 3 faltas no mês.</li>
+                    </ul>
+                </section>
+
+                <section class="border-bottom mb-3">
+                    <h5>
+                        Entrega de Cesta
+                    </h5>
+                    <p>
+                        O clicar em uma das pessoas da tabela <i class="text-primary">PODEM RECEBER CESTA</i>, um balão abrirá, permitindo que seja registrada a saída da cesta básica.
+                        Basta preencher com a Data e Hora da entrega, e qual tipo de cesta foi entregue, para que o sistema contabilize e dê baixa no estoque. <br />
+                    </p>
+
+                    @if (this.User.GetUserTipoId() < 3)
+                    {
+                        <p class="fw-light">
+                            Você, administrador ou similar, pode cadastrar manualmente quem foi que entregou a cesta, basta selecionar a pessoa. <br />
+                            <i class="text-danger">Esta opção só é visível para administradores, para baixas manuais, caso o responsável pela entrega esqueça ou não consiga dar baixa no momento.</i>
+                        </p>
+                    }
+                </section>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="area-modal"></div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            $("#pesquisar").submit();
+        })
+
+        $(document).on('submit', '#pesquisar', function(evt){
+            fn_submitPesquisa(evt, '#pesquisar', '@Url.Action("Listar", "CestaBasica")', '#tabela-cesta')
+        })
+
+        $(document).on('click', '#btnSalvar', async function (evt) {
+            const opcaoSelecionada = $('select[name="CestaID"] option:selected');
+            const estoqueBaixo = opcaoSelecionada.data('estoque-baixo') === true;
+
+            if (estoqueBaixo) {
+
+                const resultado = await Swal.fire({
+                    title: 'Atenção',
+                    text: 'Esta cesta está com estoque baixo. Deseja continuar?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Sim',
+                    cancelButtonText: 'Cancelar'
+                });
+
+                if (!resultado.isConfirmed)
+                    return;
+            }
+
+            fn_submit4(
+                evt,
+                'form-edicao',
+                '@Url.Action("CadastroEntrega", "CestaBasica")',
+                btnSelector = '#btnSalvar'
+            );
+        });
+
+        // $(document).on('click', '#btnSalvar',  function (evt) {
+        //     fn_submit4(evt, 'form-edicao', '@Url.Action("CadastroEntrega", "CestaBasica")', btnSelector = '#btnSalvar')
+        // });
+
+        // $(document).on('click', '#btnCadastrar',  function (evt) {
+        //     fn_submit4(evt, 'form-cadastro', '@Url.Action("CadastroEntrega", "CestaBasica")', btnSelector = '#btnCadastrar')
+        // });
+
+        $(document).on('click', '.editar', async function(e){
+            const id = $(this).data('id');
+            await cadastroEntrega(id);
+            carregarMask();
+        })
+
+
+        // TRANSFORMAR EM WRAPPER
+        async function cadastroEntrega(id) {
+            $.ajax({
+                url: '/CestaBasica/CadastroEntrega?id=' + id,
+                type: 'GET',
+                dataType: 'html',
+                success: function(html)
+                {
+                    $('#area-modal').html(html);
+                    const modal = new bootstrap.Modal(document.getElementById('modalCesta'))
+                    modal.show();
+                },
+                error: function (xhr) {
+                    let mensagem = xhr.responseText || 'Erro ao carregar';
+                    alert(mensagem);
+                    console.error('Erro da controller:', mensagem);
+                }
+            })
+        }
+
+        $(document).on('hidden.bs.modal', '#modalCesta', function() {
+            fn_limpaModal();
+        })
+
+        $(document).on('click', '.btn-deletar', function (e) {
+            fn_deletar(e, this, '@Url.Action("DeletarEntrega", "CestaBasica")')
+        });
+
+        $(document).on('submit',"#form-whatsapp", function(e){
+            e.preventDefault();
+
+            let nome = $("#nomeEstudante").val()
+            let enderecoCompleto = $("#enderecoEstudante").val()
+            let enderecoMaps = $("#enderecoMaps").val()
+            let telefone = $("#telefoneDestino").val()
+            enviarWhatsApp(nome, enderecoCompleto, enderecoMaps, telefone)
+        })
+    </script>
+}

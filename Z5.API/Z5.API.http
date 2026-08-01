@@ -1,0 +1,6 @@
+@Z5.API_HostAddress = http://localhost:5117
+
+GET {{Z5.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

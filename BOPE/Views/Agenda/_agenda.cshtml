@@ -1,0 +1,94 @@
+﻿@using Z1.Model.AgendaInterna
+@using Z1.Model.Entidades
+@model AgendaMesViewModel
+
+<div class="col-12 table-responsive-lg">
+    <table class="w-100">
+
+        <thead>
+            <tr>
+                <th>Dom</th>
+                <th>Seg</th>
+                <th>Ter</th>
+                <th>Qua</th>
+                <th>Qui</th>
+                <th>Sex</th>
+                <th>Sáb</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @for (int semana = 0; semana < 6; semana++)
+            {
+                <tr>
+
+                    @for (int dia = 0; dia < 7; dia++)
+                    {
+                        var item = Model.Dias[(semana * 7) + dia];
+
+                        <td class="@(item.EhDoMesAtual ? "" : "fora-mes")">
+
+                            <div class="card mb-3 me-2" style="width: 200px; min-height: 180px">
+                                <div class="row g-0">
+                                    <div class="col-md-12">
+                                        <h5 class="card-header d-flex justify-content-between">
+                                            <span>
+                                                @item.Data.Day
+                                            </span>
+
+                                            <span class="d-flex justify-content-end gap-2">
+                                                @if (this.User.GetUserTipoId() == 4 || this.User.GetUserTipoId() < 0)
+                                                {
+                                                    <button class="btn btn-primary btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#Modal-CadastroAnotacao-@item.Data.ToString("yyyyMMdd")">
+                                                        <i class="fa-solid fa-comment-medical"></i>
+                                                    </button>
+                                                }
+                                                @if (item.Anotacoes.Count() > 0)
+                                                {
+                                                    <button class="btn btn-secondary btn-sm mt-auto  position-relative" data-bs-toggle="modal" data-bs-target="#Modal-Anotacoes-@item.Data.ToString("yyyyMMdd")">
+                                                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                                            @(item.Anotacoes.Count())
+                                                            <span class="visually-hidden">Anotações</span>
+                                                        </span>
+                                                        <i class="fa-regular fa-comment-dots"></i>
+                                                    </button>
+                                                }
+
+                                                <button class="btn btn-success btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#Modal-Cadastro-@item.Data.ToString("yyyyMMdd")">
+                                                    <i class="fa-solid fa-plus"></i>
+                                                </button>
+                                            </span>
+                                            <!-- Modal -->
+                                            <partial name="_modalCadastroEvento" model="@new EventoModel { DataInicio = item.Data.ToDateTime(TimeOnly.MinValue) }" />
+                                            <partial name="~/Views/AnotacaoAgenda/_modalCadastroAnotacao.cshtml" model="@new AnotacaoAgenda { Data = item.Data.ToDateTime(TimeOnly.MinValue) }" />
+                                        </h5>
+                                        <div class="card-body hover" data-bs-toggle="modal" data-bs-target="#Modal-Lista-Eventos-@item.Data.ToString("yyyyMMdd")">
+                                            <ul class="list-group list-group-flush fs-8">
+                                                @foreach (var evento in item.Eventos.Take(3))
+                                                {
+                                                    <li class="list-group-item px-0 w-100">
+                                                        <div class="border rounded px-2" style="background-color: @($"{evento.Setor.Cor}40;")">
+                                                            @evento.DataInicio.ToString("HH:mm") | @evento.Descricao
+                                                        </div>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <partial name="_modalEventos" model="@item" />
+                                <partial name="~/Views/AnotacaoAgenda/_modalAnotacoes.cshtml" model="@item" />
+                            </div>
+
+                        </td>
+                    }
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+</div>

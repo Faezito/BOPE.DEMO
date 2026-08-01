@@ -1,0 +1,139 @@
+﻿@using Z1.Model.AgendaInterna
+@model AgendaDTO
+
+@{
+    ViewData["Title"] = "Agenda de Eventos";
+}
+
+<div class="row justify-content-end">
+    <div class="col justify-content-end text-end">
+        <form class="" id="pesquisar">
+            <div class="row justify-content-between">
+                <div class="col-12">
+                    <h3 class="text-secondary text-uppercase text-sm-start text-center mt-2">Agenda de Eventos</h3>
+                </div>
+                <div class="col-12">
+                    <div class="row justify-content-end">
+                        <div class="col-4 col-sm-2 col-xl-2">
+                            <label asp-for="Mes" class="form-label-sm w-100 text-start">Mês</label>
+                            <select asp-for="Mes" class="form-select form-select-sm w-100">
+                                @await Component.InvokeAsync("DropMeses", new { mes = DateTime.Now.Month.ToString() })
+                            </select>
+                        </div>
+                        <div class="col-4 col-sm-2 col-xl-2">
+                            <label asp-for="Ano" class="form-label-sm w-100 text-start">Ano</label>
+                            <select asp-for="Ano" class="form-select form-select-sm w-100">
+                                @await Component.InvokeAsync("DropAnos", new { anoInicio = 2026 })
+                            </select>
+                        </div>
+                        <div class="col-12 col-xl-4 d-flex gap-2 justify-content-end mt-3 mt-xl-0">
+                            <button type="submit" class="btn btn-primary btn-sm w-100 mt-auto">
+                                <i class="fa-solid fa-magnifying-glass"></i>&nbsp; Pesquisar
+                            </button>
+
+                            @* <button type="button" class="btn btn-warning btn-sm w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#modalAjuda">
+                                <i class="fa-solid fa-question"></i>&nbsp; AJUDA
+                            </button> *@
+
+                            <a asp-controller="Menu" asp-action="Index" class="btn btn-secondary btn-sm w-100 mt-auto">
+                                <i class="fa-solid fa-reply"></i>&nbsp;
+                                Voltar
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+<div id="tabela-agenda" class="row">
+</div>
+
+<div id="area-modal"></div>
+
+<script src="~/js/formulario.js"></script>
+@section Scripts {
+    <script>
+        $('#pesquisar').on('submit', function (e) {
+            e.preventDefault();
+            carregarTabela();
+        });
+
+        $(document).ready(function () {
+            carregarTabela();
+        });
+
+        function carregarTabela() {
+            return $.ajax({
+                url: '@Url.Action("Pesquisar", "Agenda")',
+                type: 'POST',
+                dataType: 'html',
+                data: $('#pesquisar').serialize(),
+                success: function (resultado) {
+                    $('#tabela-agenda').html(resultado);
+                }
+            });
+        }
+
+        $(document).on('click', '.btnSalvar', async function (e) {
+            e.preventDefault();
+
+            const modalEl = this.closest('.modal');
+            const response = await submitFormAsync('@Url.Action("Cadastrar", "Evento")', this);
+
+            if (response?.success) {
+                if (modalEl) {
+                    bootstrap.Modal.getInstance(modalEl)?.hide();
+                }
+                carregarTabela();
+            }
+        });
+
+        $(document).on('click', '.btnSalvarAnotacao', async function (e) {
+            e.preventDefault();
+
+            const modalEl = this.closest('.modal');
+            const response = await submitFormAsync('@Url.Action("Inserir", "AnotacaoAgenda")', this);
+
+            if (response?.success) {
+                if (modalEl) {
+                    bootstrap.Modal.getInstance(modalEl)?.hide();
+                }
+                carregarTabela();
+            }
+        });
+
+        $(document).on('click', '.btn-deletar', async function (e) {
+            e.preventDefault();
+
+            const modalEl = this.closest('.modal');
+            const response = await deletarFormAsync('@Url.Action("Deletar", "Evento")', this);
+
+            if (response?.success) {
+                if (modalEl) {
+                    bootstrap.Modal.getInstance(modalEl)?.hide();
+                }
+                carregarTabela();
+            }
+        });
+
+        $(document).on('click', '.btn-deletar-nota', async function (e) {
+            e.preventDefault();
+
+            const modalEl = this.closest('.modal');
+            const response = await deletarFormAsync('@Url.Action("Deletar", "AnotacaoAgenda")', this);
+
+            if (response?.success) {
+                if (modalEl) {
+                    bootstrap.Modal.getInstance(modalEl)?.hide();
+                }
+                carregarTabela();
+            }
+        });
+    </script>
+}
+

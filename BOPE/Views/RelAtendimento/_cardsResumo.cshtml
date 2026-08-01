@@ -1,0 +1,68 @@
+﻿@model DashboardAtendimentoModel
+
+@{
+    var lstAtendimentos = Model.Atendimentos;
+
+    var especialidades = lstAtendimentos.GroupBy(g => g.EspecialidadeID)
+    .Select(n => new
+    {
+        EspecialidadeID = n.Key,
+        Especialidade = n.First().Especialidade,
+        Area = n.First().Area,
+        Total = n.Count()
+    }).ToList();
+
+    var especialidadeMaisAtendida = especialidades.OrderByDescending(x => x.Total).FirstOrDefault();
+    var especialidadeMenosAtendida = especialidades.OrderBy(x => x.Total).FirstOrDefault();
+
+    var generos = lstAtendimentos.GroupBy(g => new { g.Genero, g.FaixaEtaria })
+    .Select(n => new
+    {
+        Genero = n.Key.Genero,
+        GeneroTxt = n.First().GeneroTxt,
+        Faixa = n.Key.FaixaEtaria,
+        Total = n.Count()
+    }).ToList();
+
+    var generoMaisAtendido = generos.OrderByDescending(x => x.Total).FirstOrDefault();
+}
+
+
+<div class="row justify-content-around my-4">
+
+    <div class="col-6 col-md-4">
+        <div class="card text-bg-light mb-3 mx-auto" style="max-width: 18rem;">
+            <div class="card-header text-uppercase">Mais atendimentos</div>
+            <div class="card-body">
+                <h5 class="card-title">
+                    @especialidadeMaisAtendida?.Especialidade  <span class="fs-7 text-secondary">@especialidadeMaisAtendida?.Area</span>
+                </h5>
+                <p class="card-text">@especialidadeMaisAtendida?.Total Atendimentos</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4">
+        <div class="card text-bg-light mb-3 mx-auto" style="max-width: 18rem;">
+            <div class="card-header text-uppercase">Menos atendimentos</div>
+            <div class="card-body">
+                <h5 class="card-title">
+                    @especialidadeMenosAtendida?.Especialidade  <span class="fs-7 text-secondary">@especialidadeMenosAtendida?.Area</span>
+                </h5>
+                <p class="card-text">@especialidadeMenosAtendida?.Total Atendimentos</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4">
+        <div class="card text-bg-light mb-3 mx-auto" style="max-width: 18rem;">
+            <div class="card-header text-uppercase">Gênero mais atendido</div>
+            <div class="card-body">
+                <h5 class="card-title">
+                    @(generoMaisAtendido?.GeneroTxt ?? "Sem dados")  <span class="fs-7 text-secondary">@generoMaisAtendido?.Faixa</span>
+                </h5>
+                <p class="card-text">@generoMaisAtendido?.Total @(generoMaisAtendido?.Genero == "M" ? "homens atendidos" : "mulheres atendidas")</p>
+            </div>
+        </div>
+    </div>
+</div>

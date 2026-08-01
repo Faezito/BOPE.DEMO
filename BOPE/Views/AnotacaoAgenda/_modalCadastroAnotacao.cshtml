@@ -1,0 +1,40 @@
+﻿@using Z1.Model.Entidades
+@model AnotacaoAgenda
+
+<div class="modal fade" id="Modal-CadastroAnotacao-@Model.Data.ToString("yyyyMMdd")" tabindex="-1" aria-labelledby="Modal-CadastroAnotacao-@Model.Data.ToString("yyyyMMdd")" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Adicionar Anotacao</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="cadastroAnotacao-@Model.Data.ToString("yyyyMMdd")">
+                <div class="modal-body">
+                    <div class="row gy-3 p-4">
+                        <div class="col-6">
+                            <label asp-for="Titulo" class="form-label"></label>
+                            <input type="text" asp-for="Titulo" class="form-control" />
+                            <span asp-validation-for="Titulo" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-6">
+                            <label asp-for="Data" class="form-label"></label>
+                            <input type="date" asp-for="Data" class="form-control" />
+                            <span asp-validation-for="Data" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Texto" class="form-label"></label>
+                            <textarea asp-for="Texto" class="form-control"></textarea>
+                            <span asp-validation-for="Texto" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-fecharModal" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-primary btnSalvarAnotacao">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

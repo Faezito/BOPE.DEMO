@@ -1,0 +1,97 @@
+﻿@model UsuarioRQModel
+
+@{
+    var prof = this.User.ObterUsuario();
+    ViewData["Title"] = $"Agenda de Estudos Bíblicos";
+}
+
+<div class="row justify-content-end">
+    <form class="" id="pesquisar">
+        <div class="row justify-content-end">
+            <div class="col-12 col-lg-5 text-center text-md-start mt-auto me-auto">
+                <h3 class="text-secondary text-sm-start text-center mt-2">Agenda de Estudos Bíblicos</h3>
+            </div>
+
+            <div class="col-12 col-lg-7 justify-content-end mt-auto">
+                <div class="row justify-content-end gy-2">
+
+                    <!-- SE FOR PROFESSOR USA O ID DELE NA BUSCA, SE NÃO RENDERIZA O DROP PARA SELECIONAR -->
+                    <div class="col-12 col-sm-5 mt-auto mb-3 mb-sm-0">
+                        <label asp-for="ProfessorID" class="form-label w-100 text-start">Professor</label>
+                        <select asp-for="ProfessorID" class="form-select form-select-sm w-100">
+                            <option selected value="">TODOS</option>
+                            @await Component.InvokeAsync("DropProfessores")
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-sm-6 mt-auto">
+                        <div class="gy-2 d-flex gap-1">
+                            <button type="button" id="btnPesquisa" class="btn btn-primary btn-sm w-100 mt-auto">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                Pesquisar
+                            </button>
+                            <a asp-controller="Menu" asp-action="Index" class="btn btn-secondary btn-sm w-100 mt-auto">
+                                <i class="fa-solid fa-reply"></i>&nbsp;
+                                Voltar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+
+<hr />
+
+<div id="agenda">
+</div>
+
+@section Scripts {
+    <script>
+        $(document).on('click', '#btnSalvar', function (evt) {
+            fn_submit4(evt, 'form-cadastro', '@Url.Action("Chamada", "Professor")')
+        });
+
+        $(document).on('click', '#btnPesquisa', function() {
+            carregarTabela()
+        });
+
+        function carregarTabela() {
+            $.ajax({
+                url: '/Professor/Agenda',
+                type: 'POST',
+                dataType: 'html',
+                data: $('#pesquisar').serializeArray(),
+
+                beforeSend: function () {
+                },
+
+                success: function (resultado) {
+                    $("#agenda").html(resultado);
+                },
+
+                complete: function () {
+                },
+
+                error: function () {
+                }
+            });
+        }
+
+        const carregaAutomaticamente = @(this.User.GetUserTipoId() == 5 ? "true" : "false");
+
+        $(document).ready(function () {
+            if (carregaAutomaticamente) {
+                carregarTabela();
+            }
+        });
+
+        function formulario(id) {
+            window.location.assign('/Professor/Formulario?id=' + id);
+        }
+
+    </script>
+}

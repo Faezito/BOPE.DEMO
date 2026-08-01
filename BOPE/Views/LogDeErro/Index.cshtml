@@ -1,0 +1,85 @@
+﻿@using Z1.Model.Interno
+@model List<LogDeErroModel>
+
+@{
+    string titulo = "Lista de Erros";
+
+    ViewData["Title"] = titulo;
+}
+
+<div class="row justify-content-end">
+    <div class="col text-start">
+        <h5 class="text-uppercase">@titulo</h5>
+    </div>
+    <div class="col-auto text-end">
+        <button onclick="window.history.back()" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-reply"></i>&nbsp;
+            Voltar
+        </button>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+
+<div class="col col-md-10 mx-auto table-responsive-lg">
+    <table class="table table-lg table-striped table-bordered border-light-subtle mb-0">
+        <thead>
+            <tr>
+                <td class="text-center">ID</td>
+                <td class="text-center">Erro</td>
+                <td class="text-center">Localização</td>
+                <td class="text-center">Data</td>
+                <td class="text-center">#</td>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="text-center col">@item.Id</td>
+                <td class="text-center col">@item.Erro</td>
+                <td class="text-center col">@item.ErroUrl</td>
+                <td class="text-center col">@item.DataErro</td>
+                <td class="text-center col">
+                    <div class="d-flex gap-1 justify-content-center">
+                        <button data-bs-toggle="modal" data-bs-target="#stack" class="btn btn-secondary btn-sm">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                        <form id="form-deletar" class="col-1">
+                            <input type="hidden" name="ID" value="@item.Id" />
+
+                            <button type="submit" class="btn btn-danger btn-sm btn-deletar">
+                                <i class="fas fa-trash-can"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="modal" tabindex="-1" id="stack">
+                        <div class="modal-dialog modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Modal title</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>@item.ErroJson</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+
+        }
+    </table>
+</div>
+
+
+@section Scripts {
+    <script>
+        $(document).on('click', '.btn-deletar', function (e) {
+            fn_deletar(e, this, '@Url.Action("Deletar", "LogDeErro")')
+        });
+    </script>
+}

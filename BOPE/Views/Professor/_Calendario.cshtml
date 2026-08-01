@@ -1,0 +1,157 @@
+﻿@model List<UsuarioModel>
+
+@{
+    var prof = this.User.ObterUsuario();
+    List<DiasDaSemana> diasSemana = ViewBag.diasSemana;
+}
+
+<div class="row gap-5 justify-content-center p-4">
+    @foreach (var dia in diasSemana)
+    {
+        int quantidade = Model.Where(x => x.DiasEstudoIDs?.Contains(dia.DiaID) == true).Count();
+
+        <div class="col-12 border shadow-sm rounded p-3">
+            <div id="alert alert-light">
+                <h4 class="fs-5 text-secondary ps-3 pb-3 border-bottom justify-content-between d-flex">
+                    @dia.Dia  <span class="badge @(quantidade > 0 ? "text-bg-success" : "text-bg-secondary")">@quantidade</span>
+                </h4>
+                @if (!Model.Any(x => x.DiasEstudoIDs?.Contains(dia.DiaID) == true))
+                {
+                    <h6 class="text-center mt-4">SEM AULAS</h6>
+                }
+                else
+                {
+                    <table class="table table-borderless">
+                        <thead>
+                            <tr>
+                                <th class="text-start col-3">
+                                    Professor
+                                </th>
+                                <th class="text-start col-3">
+                                    Aluno
+                                </th>
+                                <th class="text-start col-2">
+                                    Estudo Bíblico
+                                </th>
+                                <th class="text-start col-2">
+                                    Lição
+                                </th>
+                                <th class="text-end col-2">
+                                    Local
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-group-divider table-hover">
+                            @foreach (var aluno in Model.Where(x => x.DiasEstudoIDs?.Contains(dia.DiaID) == true).OrderBy(x => x.Professor).ThenBy(x => x.NomeCompleto).Take(5).ToList())
+                            {
+                                <tr>
+                                    <td class="text-start">
+                                        @aluno.Professor?.PrimeiroNome()
+                                    </td>
+                                    <td class="text-start">
+                                        @aluno.NomeCompleto
+                                    </td>
+                                    <td class="text-start">
+                                        @aluno.EstudoBiblico
+                                    </td>
+                                    <td class="text-start">
+                                        @aluno.Licao
+                                    </td>
+                                    <td class="text-end">
+                                        @aluno.LocalEstudo
+                                    </td>
+                                </tr>
+                            }
+                            @if (Model.Where(x => x.DiasEstudoIDs?.Contains(dia.DiaID) == true).Count() > 5)
+                            {
+                                <tr>
+                                    <td colspan="99">
+                                        <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#modal-@dia.DiaID">
+                                            Mais @(quantidade - 5)... (ver todos)
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+
+        <div class="modal modal-lg" tabindex="-1" id="modal-@dia.DiaID">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div class="row justify-content-between w-100 d-flex">
+                            <div class="col-11 d-flex justify-content-between">
+                                <h4 class="fs-5 text-secondary ps-3">
+                                    @dia.Dia
+                                </h4>
+                                <div class="w-auto">
+                                    <span class="badge @(quantidade > 0 ? "text-bg-success" : "text-bg-secondary")">@quantidade</span>
+                                </div>
+                            </div>
+                            <div class="col-1 d-flex justify-content-end">
+                                <div class="w-auto">
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        @if (!Model.Any(x => x.DiasEstudoIDs?.Contains(dia.DiaID) == true))
+                        {
+                            <h6 class="text-center mt-4">SEM AULAS</h6>
+                        }
+                        <table class="table table-borderless">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">
+                                        Professor
+                                    </th>
+                                    <th class="text-start">
+                                        Aluno
+                                    </th>
+                                    <th class="text-start col-2">
+                                        Estudo Bíblico
+                                    </th>
+                                    <th class="text-start col-2">
+                                        Lição
+                                    </th>
+                                    <th class="text-end">
+                                        Local
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="table-group-divider table-hover">
+                                @foreach (var aluno in Model.Where(x => x.DiasEstudoIDs?.Contains(dia.DiaID) == true))
+                                {
+                                    <tr>
+                                        <td class="text-start">
+                                            @aluno.Professor?.PrimeiroNome()
+                                        </td>
+                                        <td class="text-start">
+                                            @aluno.NomeCompleto
+                                        </td>
+                                        <td class="text-start">
+                                            @aluno.EstudoBiblico
+                                        </td>
+                                        <td class="text-start">
+                                            @aluno.Licao
+                                        </td>
+                                        <td class="text-end">
+                                            @aluno.LocalEstudo
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

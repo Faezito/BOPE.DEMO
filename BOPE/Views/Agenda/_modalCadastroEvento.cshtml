@@ -1,0 +1,45 @@
+﻿@using Z1.Model.AgendaInterna
+@model EventoModel
+
+<div class="modal fade" id="Modal-Cadastro-@Model.DataInicio.ToString("yyyyMMdd")" tabindex="-1" aria-labelledby="Modal-Cadastro-@Model.DataInicio.ToString("yyyyMMdd")" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Adicionar Evento</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="cadastroEvento-@Model.DataInicio.ToString("yyyyMMdd")">
+                <div class="modal-body">
+                    <div class="row gy-3 p-4">
+                        <div class="col-6">
+                            <label asp-for="Descricao" class="form-label"></label>
+                            <input type="text" asp-for="Descricao" class="form-control" />
+                        </div>
+
+                        <div class="col-6">
+                            <label asp-for="SetorId" class="form-label"></label>
+                            <select type="text" asp-for="SetorId" class="form-control">
+                                <option value="">SELECIONE ▼</option>
+                                @await Component.InvokeAsync("DropSetores", new { selecionado = Model.SetorId })
+                            </select>
+                        </div>
+
+                        <div class="col-6">
+                            <label asp-for="DataInicio" class="form-label"></label>
+                            <input type="datetime-local" value="@Model.DataInicio.ToString("yyyy-MM-ddTHH:mm")" asp-for="DataInicio" class="form-control" />
+                        </div>
+
+                        <div class="col-6">
+                            <label asp-for="DataFim" class="form-label"></label>
+                            <input type="datetime-local" value="@Model.DataInicio.AddHours(1).ToString("yyyy-MM-ddTHH:mm")" asp-for="DataFim" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-fecharModal" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-primary btnSalvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

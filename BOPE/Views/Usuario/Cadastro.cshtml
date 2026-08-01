@@ -1,0 +1,283 @@
+﻿@model UsuarioModel;
+
+@{
+    ViewData["Title"] = "Novo Usuário";
+    var usuarioId = this.User.GetUserId();
+}
+
+<div class="d-none d-sm-inline">
+    @await Component.InvokeAsync("TopoMenus", new { menu = "Cadastro de Usuário", rota = @Url.Action("Cadastros", "Menu") })
+</div>
+
+<hr class="mb-4" />
+
+<form method="post" id="form-cadastro" enctype="multipart/form-data">
+    <input type="hidden" asp-for="PessoaID" />
+
+    <div class="row justify-content-center">
+        <div class="col-10 col-sm-12">
+            <!--  Nome, Email e CPF  -->
+            <div class="row mb-3 gy-3">
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="NomeCompleto" class="form-label">Nome Completo*</label>
+                    <input type="text" class="form-control" asp-for="NomeCompleto" required>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="Usuario" class="form-label">Usuario</label>
+                    <input type="text" class="form-control" asp-for="Usuario">
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input type="email" class="form-control" asp-for="Email">
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="Senha" class="form-label">Senha</label>
+                    <input type="password" class="form-control" asp-for="Senha">
+                </div>
+
+                <!--  Nascimento, Tel e Genero  -->
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="DataNascimento" class="form-label">Data de Nascimento*</label>
+                    <input type="text" class="form-control date" asp-for="DataNascimento" required>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="Telefone" class="form-label">Telefone</label>
+                    <input type="text" class="form-control tel_com_ddd" id="telefone" asp-for="Telefone" />
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="Genero" class="form-label">Gênero*</label>
+                    <select asp-for="Genero" class="form-select" required>
+                        <option selected disabled>GENERO</option>
+                        <option value="M">Masculino</option>
+                        <option value="F">Feminino</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="StatusCivilID" class="form-label">Status Civil</label>
+                    <select asp-for="StatusCivilID" class="form-select">
+                        <option disabled selected>SELECIONE</option>
+                        @await Component.InvokeAsync("DropStatusCivis", new { statusId = Model.StatusCivilID })
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="SituacaoID" class="form-label">Situação</label>
+                    <select asp-for="SituacaoID" class="form-select">
+                        <option value="">SELECIONE</option>
+                        @await Component.InvokeAsync("DropPessoasSituacoes", new { usuarioId = usuarioId })
+                    </select>
+                </div>
+
+                <!--  Tipo, Estudo e Projeto  -->
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="Tipo" class="form-label">Cargo*</label>
+                    <select asp-for="TipoID" class="form-select" required>
+                        <option selected disabled>SELECIONE</option>
+                        @await Component.InvokeAsync("DropUsuariosTipos", new { usuarioId = usuarioId })
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-3 col-md-2 estudante">
+                    <label asp-for="EstudaEmCasa" class="form-label">Estuda em Casa?</label>
+                    <select asp-for="EstudaEmCasa" class="form-select required">
+                        <option value="">SELECIONE</option>
+                        <option value="true">SIM</option>
+                        <option value="false">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-3 col-md-2 estudante">
+                    <label asp-for="EstudaRemoto" class="form-label">Estuda por WhatsApp?</label>
+                    <select asp-for="EstudaRemoto" class="form-select required">
+                        <option value="">SELECIONE</option>
+                        <option value="true">SIM</option>
+                        <option value="false">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 estudante">
+                    <label asp-for="EstudoBiblico" class="form-label">Estudo Biblico</label>
+                    <select asp-for="EstudoID" class="form-select required">
+                        <option value="">SELECIONE</option>
+                        @await Component.InvokeAsync("DropEstudos")
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 estudante">
+                    <label asp-for="ProfessorID" class="form-label">Professor</label>
+                    <select asp-for="ProfessorID" class="form-select required">
+                        <option value="">SELECIONE</option>
+                        @await Component.InvokeAsync("DropProfessores", new { selecionado = usuarioId })
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="Projeto" class="form-label">Projeto Origem</label>
+                    <select asp-for="ProjetoIndicacaoID" class="form-select">
+                        <option value="">SELECIONE</option>
+                        @await Component.InvokeAsync("DropProjetos")
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="CestaBasica" class="form-label">Recebe Cesta Básica?</label>
+                    <select asp-for="CestaBasica" class="form-select">
+                        <option value="false">NÃO</option>
+                        <option value="true">SIM</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="Empresa" class="form-label">É empresa/PJ?</label>
+                    <select asp-for="Empresa" class="form-select">
+                        <option value="false">NÃO</option>
+                        <option value="true">SIM</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label asp-for="Foto" class="form-label">Foto</label>
+                    <input type="file" id="input-foto" class="form-control" asp-for="Foto">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <h5 class="text-secondary mb-4">Dias de Estudo</h5>
+        <hr />
+        @Html.Partial("_CheckDiasDaSemana", Model)
+    </div>
+
+    <div class="row">
+        <h5 class="text-secondary mb-3">Endereço</h5>
+        <hr />
+    </div>
+
+    <div class="row justify-content-center gy-3 mb-3">
+        <div class="col-10 col-sm-12">
+            <div class="row mb-3 gy-3">
+                <input type="hidden" name="Regiao" id="Regiao" />
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label for="cep" class="form-label">CEP</label>
+                    <input type="text" class="form-control" id="cep" name="CEP">
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label for="rua" class="form-label">Rua</label>
+                    <input type="text" class="form-control" id="rua" name="Rua">
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label for="Numero" class="form-label">Número</label>
+                    <input type="text" class="form-control" id="Numero" name="Numero">
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label for="bairro" class="form-label">Bairro*</label>
+                    <input type="text" class="form-control" id="bairro" name="Bairro" required>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label for="Cidade" class="form-label">Cidade</label>
+                    <input type="text" class="form-control" id="Cidade" name="Cidade">
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label for="Estado" class="form-label">Estado</label>
+                    <input type="text" class="form-control" id="Estado" name="Estado">
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label for="Estado" class="form-label">UF</label>
+                    <input type="text" class="form-control" id="uf" name="UF">
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label for="Estado" class="form-label">Complemento</label>
+                    <input type="text" class="form-control" id="uf" name="Complemento">
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label for="Estado" class="form-label">Referência</label>
+                    <input type="text" class="form-control" id="uf" name="Referencia">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-warning">Os campos com * são obrigatórios</div>
+
+    @await Component.InvokeAsync("FormFooter", new { action = "Usuarios", controller = "Admin" })
+
+</form>
+
+@section Scripts {
+    <script src="~/js/consulta-cep.js" asp-append-version="true"></script>
+    <script>
+        $('#btnSalvar').on('click', async function (evt) {
+
+        evt.preventDefault();
+
+        const input = document.getElementById("input-foto");
+        const file = input.files[0];
+
+        if (file) {
+        const resizedBlob = await redimensionarImagem(file, 600, 0.8);
+
+        // substitui o arquivo do input pelo redimensionado
+        const newFile = new File([resizedBlob], file.name, { type: 'image/jpeg' });
+
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(newFile);
+        input.files = dataTransfer.files;
+        }
+
+        let cargoSelecionadoID = $('#TipoID').val();
+
+        if(cargoSelecionadoID != 20)
+        {
+        let cargoSelecionado = $('#TipoID option:selected').text();
+
+        Swal.fire({
+        title: "Tem certeza?",
+        text: `O cargo selecionado foi ${cargoSelecionado}. Deseja cadastrar com este cargo?`,
+        icon: "warning",
+        showCancelButton: true,
+        cancelButtonText: "Cancelar",
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Sim, cadastrar"
+        }).then((result) => {
+        if (result.isConfirmed){
+        fn_submit4(evt, 'form-cadastro', '@Url.Action("Cadastro", "Usuario")', btnSelector = '#btnSalvar')
+        };
+        });
+        }
+        else
+        {
+        fn_submit4(evt, 'form-cadastro', '@Url.Action("Cadastro", "Usuario")', btnSelector = '#btnSalvar')
+        }
+        });
+
+        $('#foto').on('click', function(){
+        $('#input-foto').click()
+        })
+
+        function atualizarCampos() {
+            if (parseInt($("#TipoID").val()) === 20) {
+                    $(".estudante").show();
+                } else {
+                    $(".estudante").hide();
+                }
+        }
+
+        $("#TipoID").on("change", atualizarCampos);
+
+        atualizarCampos();
+
+    </script>
+}

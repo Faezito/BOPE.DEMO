@@ -1,0 +1,25 @@
+﻿@model List<SetorModel>
+
+@{
+    var selecionadoId = ViewBag.Selecionado;
+}
+
+@foreach (var setor in Model)
+{
+    if (setor.Id == selecionadoId)
+    {
+        <option value="@setor.Id" selected>@setor.Nome</option>
+    }
+    else
+    {
+        <option value="@setor.Id">@setor.Nome</option>
+    }
+}
+
+
+
+@*
+
+@await Component.InvokeAsync("DropSetores", new { selecionado = IdDoSelecionado })
+
+*@

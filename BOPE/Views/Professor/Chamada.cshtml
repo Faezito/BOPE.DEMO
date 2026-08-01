@@ -1,0 +1,103 @@
+﻿@model UsuarioRQModel
+
+@{
+    int diaId = ViewBag.diaId;
+    DiasDaSemana dia = ViewBag.dia;
+    List<DateTime> datas = ViewBag.datas;
+    string hoje = datas.OrderBy(x => x.Date).FirstOrDefault().ToString("dd 'de' MMMMMMM 'de' yyyy", new CultureInfo("pt-BR"));
+
+    ViewData["Title"] = $"Chamada - {dia.Dia}, {hoje}";
+}
+
+<div class="row justify-content-end">
+    <form class="" id="form-pesquisa">
+        <div class="row justify-content-end">
+            <div class="col-12 col-lg-6 text-center text-md-start mt-auto me-auto">
+                <h3>Chamada</h3>
+                <h4 class="text-secondary fs-5">@dia.Dia, @hoje</h4>
+            </div>
+
+            <div class="col-12 col-lg-6 mt-auto">
+                <div class="row gy-2 d-flex gap-1">
+                    <div class="col d-flex gap-1 justify-content-end">
+                        <input type="hidden" name="diaId" value="@diaId" />
+                        <div class="col-6 col-sm-auto mt-auto">
+                            <label asp-for="ProfessorID" class="form-label-sm w-100 text-start">Professor</label>
+                            <select asp-for="ProfessorID" id="ProfessorID" class="form-select form-select-sm w-100">
+                                <option selected value="">TODOS</option>
+                                @await Component.InvokeAsync("DropProfessores")
+                            </select>
+                        </div>
+                        <div class="col-6 col-sm-auto mt-auto">
+                            <a asp-controller="Professor" asp-action="Agenda" class="btn btn-secondary btn-sm w-100">
+                                <i class="fa-solid fa-reply"></i>&nbsp;
+                                Voltar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<hr />
+
+<div class="col-12 table-responsive" id="chamada"></div>
+
+
+
+
+<!-- Modal Ajuda -->
+<div class="modal modal-lg fade" id="modalAjuda" tabindex="-1" aria-labelledby="modalAjudaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    Ajuda
+                </h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="fs-7">Esta é sua agenda semanal de estudos bíblicos, aqui é possível ver cada dia, a quantidade de alunos e cada aluno por dia.</p>
+
+                @if (this.User.GetUserTipoId() < 3)
+                {
+                    <p class="fs-7 fw-light text-warning"> Administradores podem selecionar os professores para ver a agenda de cada um, professores podem ver apenas suas próprias agendas.</p>
+                }
+
+                <section class="border-bottom mb-3">
+                    <p class="">
+                        Ao clicar em qualquer dia, você irá para a chamada de ESTUDO NA IGREJA, daquele respectivo dia.
+                    </p>
+                </section>
+
+                <section class="border-bottom mb-3">
+                    <h5>
+                        MANUAL (ESTUDO EM CASA)
+                        <a href="#" class="btn btn-success btn-sm w-auto mt-auto">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Manual
+                        </a>
+                    </h5>
+                    <p class="fs-7">
+                        O botão MANUAL o levará à listagem de alunos para ir ao formulário de Estudo Bíblico EM CASA, para caso algum aluno da chamada presencial precise receber o estudo em casa por algum motivo.
+                    </p>
+                </section>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).on('change', '#ProfessorID', function(evt){
+            fn_submitPesquisa(evt, '#form-pesquisa', '@Url.Action("ListarChamada", "Professor")', "#chamada")
+        })
+
+        $(document).on('click', '#btnSalvar',  function (evt) {
+            fn_submit4(evt, 'form-cadastro', '@Url.Action("Chamada", "Professor")', btnSelector = '#btnSalvar')
+        });
+    </script>
+}

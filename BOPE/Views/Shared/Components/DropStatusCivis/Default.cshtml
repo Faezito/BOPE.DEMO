@@ -1,0 +1,23 @@
+﻿@model List<TiposModel>
+
+@{
+    var id = ViewBag.StatusCivil;
+}
+
+@foreach(var item in Model)
+{
+    if(item.ID == id)
+    {   
+        <option value="@item.ID" selected>@item.Descricao</option>
+    }
+    else
+    {
+        <option value="@item.ID">@item.Descricao</option>   
+    }
+}
+
+@*
+
+@await Component.InvokeAsync("DropStatusCivis", new { statusId = Model.StatusCivilID }), new { statusId = Model.StatusCivilID })
+
+*@

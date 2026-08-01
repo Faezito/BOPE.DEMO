@@ -1,0 +1,138 @@
+﻿@model List<ChamadaModel>
+
+@{
+    List<DateTime?> dias = ViewBag.Dias;
+    List<AlunoModel> alunos = ViewBag.Alunos;
+}
+
+@if (Model.Count() <= 0)
+{
+    @await Component.InvokeAsync("TabelaSemRegistros")
+}
+else
+{
+    <table class="table table-hover">
+        <tr>
+            <td class="text-center" colspan="2">Aluno</td>
+            <td class="text-center" style="width: 8%; white-space: nowrap;">Faltas</td>
+            @foreach (var d in dias)
+            {
+                <td class="text-center" style="width: 5%; white-space: nowrap;">@d?.ToString("dd/MMM")</td>
+            }
+        </tr>
+        <tbody class="table-group-divider">
+            @foreach (var aluno in alunos)
+            {
+                int faltas = Model.Where(x => x.PessoaID == aluno.PessoaID && x.Presente == false).Count();
+
+                <tr>
+                    <td class="align-middle col-1">
+                        <img src='@(aluno.FotoPerfilURL ?? "/img/users/foto_placeholder.png")' class="rounded-1" alt="Foto" style="width: 5rem; height: 5rem; object-fit: cover; object-position: center" />
+                    </td>
+                    <td class="align-middle">@aluno.NomeCompleto</td>
+                    <td class="align-middle text-center">@faltas</td>
+
+                    @foreach (var d in dias)
+                    {
+                        var chamada = Model.Where(x => x.PessoaID == aluno.PessoaID && x.DataEstudo?.Date == d);
+                        var tooltips = chamada.Select(x => x.Tooltip);
+                        string data = chamada.Select(x => x.DataEstudo).FirstOrDefault()?.ToString("yyyyMMdd-hhmm");
+                        string id = chamada.Select(x => x.PessoaID).FirstOrDefault().ToString();
+                        string modalId = id + data;
+
+                        <td class="fs-1 border-secondary-subtle border-start
+                            text-center align-middle text-secondary">
+                        
+                            @if (chamada.Any())
+                            {
+                                @if (chamada.All(x => x.Presente == true))
+                                {
+                                    <span class="text-success hover"
+                                          data-bs-toggle="modal"
+                                          data-bs-target="#modal-@modalId">
+                                        <i class="fa-solid fa-calendar-check"></i>
+                                    </span>
+                                }
+                                if (chamada.All(x => x.Presente == false))
+                                {
+                                    <span class="text-danger hover"
+                                          data-bs-toggle="modal"
+                                          data-bs-target="#modal-@modalId">
+                                        <i class="fa-solid fa-calendar-xmark"></i>
+                                    </span>
+                                }
+                                if (chamada.Any(x => x.Presente == false) && chamada.Any(x => x.Presente == true))
+                                {
+                                    <span class="text-warning hover"
+                                          data-bs-toggle="modal"
+                                          data-bs-target="#modal-@modalId">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                    </span>
+                                }
+                                <!-- Modal -->
+                                <div class="modal modal-lg fade" id="modal-@modalId" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h1 class="modal-title fs-5">Presenças de @chamada.Select(x => x.Aluno).FirstOrDefault()</h1>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body table-responsive">
+                                                <table class="table">
+                                                    <tr>
+                                                        <td class="fs-6">ID</td>
+                                                        <td class="fs-6">Data Estudo</td>
+                                                        <td class="fs-6">Horário</td>
+                                                        <td class="fs-6">Estudo Bíblico</td>
+                                                        <td class="fs-6">Lição</td>
+                                                        <td class="fs-6">Professor</td>
+                                                        <td class="fs-6">Presente?</td>
+                                                        <td class="fs-6 text-center"></td>
+                                                    </tr>
+                                                    <tbody>
+                                                        @foreach (var c in chamada)
+                                                        {
+                                                            <tr>
+                                                                <td class="fs-6 @c.PresenteCor">@c.ID</td>
+                                                                <td class="fs-6 @c.PresenteCor">@c.DataEstudo?.ToString("dd/MM/yyyy")</td>
+                                                                <td class="fs-6 @c.PresenteCor">@c.Horario</td>
+                                                                <td class="fs-6 @c.PresenteCor">@c.Estudo</td>
+                                                                <td class="fs-6 @c.PresenteCor">@c.Licao</td>
+                                                                <td class="fs-6 @c.PresenteCor">@c.Professor</td>
+                                                                <td class="fs-6 @c.PresenteCor">@c.PresenteTxt</td>
+                                                                <td class="fs-6 text-center">
+                                                                    <form id="form-deletar" class="d-inline">
+                                                                        <input type="hidden" name="ID" value="@c.ID" />
+
+                                                                        <button type="submit" class="btn btn-danger btn-sm btn-deletar w-auto">
+                                                                            <i class="fas fa-trash-can"></i>
+                                                                        </button>
+                                                                    </form>
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-secondary">
+                                    <i class="fa-solid fa-calendar"></i>
+                                </span>
+                            }
+                        </td>
+                    }
+
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

@@ -1,0 +1,186 @@
+﻿@{
+    ViewData["Title"] = "Movimentação Financeira";
+}
+
+<div class="row justify-content-end">
+    <div class="col justify-content-end text-end">
+        <form class="" id="pesquisar">
+            <div class="row justify-content-between">
+                <div class="col-12 col-xl-4">
+                    <h3 class="text-secondary text-sm-start text-center mt-2">MOVIMENTAÇÃO FINANCEIRA</h3>
+                </div>
+                <div class="col-12 col-xl-8 mt-auto">
+                    <div class="row justify-content-center">
+                        <div class="col-4 col-md-2">
+                            <label for="Tipo" class="form-label-sm w-100 text-start">Tipo</label>
+                            <select name="Tipo" class="form-select form-select-sm w-100">
+                                <option selected value="">TODOS</option>
+                                <option value="E">Entrada</option>
+                                <option value="S">Saída</option>
+                            </select>
+                        </div>
+                        <div class="col-4 col-md-2">
+                            <label for="Mes" class="form-label-sm w-100 text-start">Mês</label>
+                            <select name="Mes" class="form-select form-select-sm w-100">
+                                <option selected value="">MÊS</option>
+                                @await Component.InvokeAsync("DropMeses")
+                            </select>
+                        </div>
+                        <div class="col-4 col-md-2">
+                            <label for="Ano" class="form-label-sm w-100 text-start">Ano</label>
+                            <select name="Ano" class="form-select form-select-sm w-100">
+                                @await Component.InvokeAsync("DropAnos", new { anoInicio = 2015, anoSelecionado = 2026 })
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-6 d-flex justify-content-between gap-2 mt-3 mt-md-0">
+                            <button type="submit" class="btn btn-primary btn-sm mt-auto w-100">
+                                <i class="fa-solid fa-magnifying-glass"></i>&nbsp; Pesquisar
+                            </button>
+                            <button type="button" id="btnPDF" class="btn btn-outline-secondary btn-sm mt-auto w-100">
+                                <i class="fa-solid fa-print"></i>
+                            </button>
+                            <a role="button" class="btn btn-success btn-sm mt-auto w-100" asp-action="CadastroMovimentacao" asp-controller="Financeiro">
+                                <i class="fa-solid fa-user-plus"></i>&nbsp; NOVA
+                            </a>
+                            <button type="button"
+                                    onclick="history.length > 1 ? history.back() : window.location.href='@Url.Action("Cadastros", "Menu")'"
+                                    class="btn btn-secondary btn-sm mt-auto w-100">
+                                <i class="fa-solid fa-reply"></i>&nbsp;
+                                Voltar
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+<div id="tabela" class="col-12 table-responsive table-responsive-sm">
+</div>
+
+<div id="area-modal"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script asp-append-version="true" src="/js/pdf.js"></script>
+@section Scripts {
+    <script>
+        $('#pesquisar').on('submit', function (e) {
+            e.preventDefault()
+            carregarTabela();
+        });
+
+        $(document).ready(function (){
+            carregarTabela();
+        })
+
+        $("#NomeCompleto").on('keyup', function () {
+            carregarTabela();
+        });
+
+        let timeout = null;
+
+        $("#NomeCompleto").on('keyup', function () {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                carregarTabela();
+            }, 300);
+        });
+
+        function carregarTabela() {
+            $.ajax({
+                url: '/Financeiro/MovimentacoesFinanceiras',
+                type: 'POST',
+                dataType: 'html',
+                data: $('#pesquisar').serializeArray(),
+
+                beforeSend: function () {
+                },
+
+                success: function (resultado) {
+                    $("#tabela").html(resultado);
+                },
+
+                complete: function () {
+                },
+
+                error: function () {
+                }
+            });
+        }
+
+        function abrirModal(id) {
+            $.ajax({
+                url: '/Financeiro/NotaFiscal?id=' + id,
+                type: 'POST',
+                dataType: 'html',
+                success: function(html)
+                {
+                    $('#area-modal').html(html);
+                    const modal = new bootstrap.Modal(document.getElementById('modalNF'))
+                    modal.show();
+                },
+                error: function (xhr) {
+                    let mensagem = xhr.responseText || 'Erro ao carregar';
+                    alerta("warning","Imagem não encontrada", mensagem[0].detail)
+                }
+            })
+        }
+
+        $(document).on('click', '.btn-deletar', function (e) {
+            e.preventDefault();
+
+            const form = $(this).closest("form");
+
+            Swal.fire({
+                title: "Realmente deseja deletar este item?",
+                showDenyButton: true,
+                denyButtonText: "Não",
+                confirmButtonText: "Sim"
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/Financeiro/Deletar',
+                        type: 'POST',
+                        data: form.serialize(),
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        beforeSend: function () {
+                            $('.btn-deletar').prop('disabled', true);
+                        },
+                        complete: function () {
+                            $('.btn-deletar').prop('disabled', false);
+                        }
+                    })
+                    .done(function (response) {
+                        if (response.success) {
+                            window.location.href = response.redirectUrl;
+                        }
+                    })
+                    .fail(function (xhr) {
+                        if (xhr.responseJSON) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: xhr.responseJSON.title ?? 'Erro',
+                                html: xhr.responseJSON.detail
+                            });
+                        } else {
+                            alerta("error", "Erro")
+                        }
+                    });
+                }
+            });
+        });
+
+        $(document).on('click', '#btnPDF', function () {
+            fn_gera_pdf('tbl-movimentacoes', '', 'Movimentações Financeiras');
+        });
+    </script>
+}
+

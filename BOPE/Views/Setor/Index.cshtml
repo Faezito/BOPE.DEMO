@@ -1,0 +1,85 @@
+﻿@model List<SetorModel>
+
+@{
+    string titulo = "Gestão de Departamentos";
+
+    ViewData["Title"] = titulo;
+}
+
+<div class="row justify-content-end">
+    <div class="col text-start">
+        <h5 class="text-uppercase">@titulo</h5>
+    </div>
+    <div class="col-auto text-end">
+        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#cadastroSetor-0">
+            +
+        </button>
+        <button onclick="window.history.back()" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-reply"></i>&nbsp;
+            Voltar
+        </button>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+<div class="col col-md-10 mx-auto table-responsive-lg">
+    <table class="table table-lg table-striped table-bordered border-light-subtle mb-0">
+        <thead>
+            <tr>
+                <td class="text-center">ID</td>
+                <td class="text-center">Descrição</td>
+                <td class="text-center">Reponsável</td>
+                <td class="text-center">Hierarquia (menor = mais alta)</td>
+                <td class="text-center">#</td>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model.OrderBy(x => x.Hierarquia))
+        {
+            <tr>
+                <td class="text-end col">@item.Id</td>
+                <td class="text-start col">@item.Nome</td>
+                <td class="text-start col">@item.Responsavel?.NomeCompleto</td>
+                <td class="text-end col text-center">@item.Hierarquia</td>
+                <td class="text-center col">
+                    <div class="d-flex gap-1 justify-content-center">
+                        <button data-bs-toggle="modal" data-bs-target="#cadastroSetor-@item.Id" class="btn btn-sm" style="color: @item.Cor;">
+                            <i class="fa-solid fa-palette"></i>
+                        </button>
+                        <button data-bs-toggle="modal" data-bs-target="#cadastroSetor-@item.Id" class="btn btn-secondary btn-sm">
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
+                        <form id="form-deletar" class="col-1">
+                            <input type="hidden" name="ID" value="@item.Id" />
+
+                            <button type="submit" class="btn btn-danger btn-sm btn-deletar">
+                                <i class="fas fa-trash-can"></i>
+                            </button>
+                        </form>
+                        <partial name="_cadastro" model="@item" />
+                    </div>
+                </td>
+            </tr>
+
+        }
+    </table>
+</div>
+
+
+<!-- Modal Cadastro -->
+<partial name="_cadastro" model="new SetorModel()" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).on('click', '.btn-deletar', function (e) {
+            fn_deletar(e, this, '@Url.Action("Deletar", "Setor")')
+        });
+
+        $(document).on('click', '#btnSalvar', function (e) {
+            const form = $(this).closest("form");
+            fn_submit4(e, form.attr("id"), '@Url.Action("Cadastro", "Setor")', this)
+        });
+    </script>
+}

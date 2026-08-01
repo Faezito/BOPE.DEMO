@@ -1,0 +1,84 @@
+﻿@model List<DataEspecialModel>
+
+@{
+    string titulo = "Lista de Erros";
+
+    ViewData["Title"] = titulo;
+}
+
+<div class="row justify-content-end">
+    <div class="col text-start">
+        <h5 class="text-uppercase">@titulo</h5>
+    </div>
+    <div class="col-auto text-end">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#cadastroData-0">
+            +
+        </button>
+        <button onclick="window.history.back()" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-reply"></i>&nbsp;
+            Voltar
+        </button>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+
+<div class="col col-md-10 mx-auto table-responsive-lg">
+    <table class="table table-lg table-striped table-bordered border-light-subtle mb-0">
+        <thead>
+            <tr>
+                <td class="text-center">ID</td>
+                <td class="text-center">Descrição</td>
+                <td class="text-center">Data</td>
+                <td class="text-center">Tipo</td>
+                <td class="text-center">#</td>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model.OrderBy(x => x.DataExibida))
+        {
+            <tr>
+                <td class="text-center col">@item.Id</td>
+                <td class="text-start col">@item.Descricao</td>
+                <td class="text-center col">@item.DataExibida.DataPorAbreviada()</td>
+                <td class="text-start col">@(item.Feriado ? "Feriado" : "Data Comemorativa")</td>
+                <td class="text-center col">
+                    <div class="d-flex gap-1 justify-content-center">
+                        <button data-bs-toggle="modal" data-bs-target="#cadastroData-@item.Id" class="btn btn-secondary btn-sm">
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
+                        <form id="form-deletar" class="col-1">
+                            <input type="hidden" name="ID" value="@item.Id" />
+
+                            <button type="submit" class="btn btn-danger btn-sm btn-deletar">
+                                <i class="fas fa-trash-can"></i>
+                            </button>
+                        </form>
+                        <partial name="_cadastro" model="@item" />
+                    </div>
+                </td>
+            </tr>
+
+        }
+    </table>
+</div>
+
+
+<!-- Modal Cadastro -->
+<partial name="_cadastro" model="new DataEspecialModel()" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).on('click', '.btn-deletar', function (e) {
+            fn_deletar(e, this, '@Url.Action("Deletar", "DataEspecial")')
+        });
+
+        $(document).on('click', '#btnSalvar', function (e) {
+            const form = $(this).closest("form");
+            console.log(form.attr("id"))
+            fn_submit4(e, form.attr("id"), '@Url.Action("Cadastro", "DataEspecial")', this)
+        });
+    </script>
+}

@@ -1,0 +1,29 @@
+﻿@model DashboardAtendimentoModel
+
+@{
+    var graficoAreas = new
+    {
+        xAxis = Model.GraficoAreas.Select(x => x.xAxis).ToList(),
+        series = Model.GraficoAreas.Select(x => x.Total).ToList()
+    };
+    var dadosAreas = Json.Serialize(graficoAreas);
+
+    var graficoEspecializacoes = new
+    {
+        xAxis = Model.GraficoEspecializacoes.Select(x => x.xAxis).ToList(),
+        series = Model.GraficoEspecializacoes.Select(x => x.Total).ToList()
+    };
+    var dadosEspecializacoes = Json.Serialize(graficoEspecializacoes);
+}
+
+<div class="row d-flex justify-content-around">
+    <div id="grafico-areas" class="col-12 col-md-6"
+         data-chart='@Html.Raw(dadosAreas)'
+         style="width: 400px; height: 300px;">
+    </div>
+
+    <div id="grafico-especializacoes" class="col-12 col-md-6"
+         data-chart='@Html.Raw(dadosEspecializacoes)'
+         style="width: 400px; height: 300px;">
+    </div>
+</div>

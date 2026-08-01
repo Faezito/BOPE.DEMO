@@ -1,0 +1,30 @@
+﻿@model DashboardAtendimentoModel
+
+@{
+    var graficoPiramide = new
+    {
+        faixas = Model.GraficoFaixaEtaria.Select(x => x.Faixas).ToList(),
+        homens = Model.GraficoFaixaEtaria.Select(x => x.Homens).ToList(),
+        mulheres = Model.GraficoFaixaEtaria.Select(x => x.Mulheres).ToList()
+    };
+    var dadosEtarios = Json.Serialize(graficoPiramide);
+
+    var graficoGeneros = new
+    {
+        xAxis = Model.GraficoGenero.Select(x => x.xAxis).ToList(),
+        series = Model.GraficoGenero.Select(x => x.Total).ToList()
+    };
+    var dadosGeneros = Json.Serialize(graficoGeneros);
+}
+
+<div class="row d-flex justify-content-around mt-4">
+    <div id="grafico-piramide-faixa" class="col-12 col-md-6"
+         data-chart='@Html.Raw(dadosEtarios)'
+         style="width: 400px; height: 350px;">
+    </div>
+
+    <div id="grafico-genero" class="col-12 col-md-6"
+         data-chart='@Html.Raw(dadosGeneros)'
+         style="width: 400px; height: 300px;">
+    </div>
+</div>

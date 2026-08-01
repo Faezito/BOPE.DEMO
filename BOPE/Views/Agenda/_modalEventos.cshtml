@@ -1,0 +1,45 @@
+﻿@using Z1.Model.AgendaInterna
+@model DiaAgenda
+
+<div class="modal fade" id="Modal-Lista-Eventos-@Model.Data.ToString("yyyyMMdd")" tabindex="-1" aria-labelledby="Modal-Lista-Eventos-@Model.Data.ToString("yyyyMMdd")" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Eventos de @Model.Data.ToString("dd/MM/yyyy")</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <table class="table">
+                            @foreach (var evento in Model.Eventos)
+                            {
+                                <tr>
+                                    <td class="col-3">De @evento.DataInicio.ToString("HH:mm") à @evento.DataFim.ToString("HH:mm")</td>
+                                    <td class="col-4">@evento.Descricao</td>
+                                    <td class="col-3" style="color: @evento.Setor.Cor;">@evento.Setor.Nome</td>
+                                    <td class="col-2">
+                                        <div class="d-flex justify-content-center gap-3">
+                                            <a asp-action="Editar" asp-controller="Evento" asp-route-id="@evento.Id">
+                                                <i class="fa-solid fa-pencil"></i>
+                                            </a>
+                                            <form id="form-deletar" class="col-1">
+                                                <input type="hidden" name="eventoId" value="@evento.Id" />
+                                                <button type="submit" class="btn btn-danger btn-sm btn-deletar">
+                                                    <i class="fas fa-trash-can"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-fecharModal" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

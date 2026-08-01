@@ -1,0 +1,46 @@
+﻿@model BairroModel
+
+<div class="modal fade" id="modalEditarBairro-@Model.ID" tabindex="-1" aria-labelledby="modalEditarBairro-@Model.ID" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    Cadastro
+                </h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" id="form-cadastro">
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        @Html.HiddenFor(x => x.ID)
+
+                        <div class="col">
+                            <label for="Nome">Bairro</label>
+                            <input type="text" class="form-control" asp-for="Nome" required>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <div class="row mb-3">
+                        <div class="col-auto">
+                            <button type="button" class="btn btn-success btn-sm btnSalvar">
+                                <span id="texto-salvar">
+                                    <i class="fa-solid fa-floppy-disk"></i>&nbsp;
+                                    Salvar
+                                </span>
+                                <span id="loading" style="display:none; text-align:center;" class="spinner-border spinner-border-sm" role="status"></span>
+                            </button>
+                        </div>
+                        <div class="col-auto">
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal" aria-label="Close">
+                                <i class="fa-solid fa-reply"></i>&nbsp;
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

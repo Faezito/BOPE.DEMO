@@ -1,0 +1,44 @@
+﻿@model DashboardAlunoModel
+
+@{
+}
+
+
+<div class="row justify-content-around my-4">
+
+    <div class="col-6 col-md-4">
+        <div class="card text-bg-light mb-3 mx-auto" style="max-width: 18rem;">
+            <div class="card-header text-uppercase">
+                Total Alunos
+                <span data-bs-toggle="tooltip"
+                      data-bs-placement="left"
+                      data-bs-title="Total de alunos cadastrados no Estudo Bíblico">
+                    <i class="fa-solid fa-question"></i>
+                </span>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">
+                    @Model.Alunos.Count()
+                </h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4">
+        <div class="card text-bg-light mb-3 mx-auto" style="max-width: 18rem;">
+            <div class="card-header text-uppercase">
+                Alunos Estudando
+                <span data-bs-toggle="tooltip"
+                      data-bs-placement="left"
+                      data-bs-title="Alunos que estão ativamente estudando">
+                    <i class="fa-solid fa-question"></i>
+                </span>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">
+                    @Model.TotalEstudando
+                </h5>
+            </div>
+        </div>
+    </div>
+</div>

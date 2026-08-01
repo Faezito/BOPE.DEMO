@@ -1,0 +1,37 @@
+﻿@model EspecialistaDropModel
+@{
+    var areas = ViewBag.Areas;
+}
+
+
+
+@foreach (var item in Model.Especialidades)
+{
+    List<PessoaJuridicaModel> especialistas = Model.Pj.Where(x => x.EspecialidadeID == item.ID).ToList();
+
+    if (especialistas.Count() > 0)
+    {
+        foreach (var esp in especialistas)
+        {
+            <option value="@esp.PessoaJuridicaID" data-especialidadeId="@item.ID">@esp.Especialidade - @esp.RazaoSocial</option>
+        }
+    }
+    else
+    {
+        <option value="@item.ID">@item.Descricao</option>
+    }
+}
+
+
+@* @foreach (var x in Model.Select(x => new { x.EspecialidadeID, x.Especialidade }).Distinct())
+{
+    <optgroup label="@x.Especialidade" />
+    @foreach (var item in Model.Where(m => m.EspecialidadeID == x.EspecialidadeID))
+    {
+        <option value="@item.PessoaJuridicaID" data-especialidadeId="@x.EspecialidadeID">@item.RazaoSocial</option>
+    }
+} *@
+
+@*
+    @await Component.InvokeAsync("DropEspecialistas", new { areaId })
+*@

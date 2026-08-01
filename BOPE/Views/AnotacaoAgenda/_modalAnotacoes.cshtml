@@ -1,0 +1,47 @@
+﻿@using Z1.Model.AgendaInterna
+@model DiaAgenda
+
+<div class="modal fade" id="Modal-Anotacoes-@Model.Data.ToString("yyyyMMdd")" tabindex="-1" aria-labelledby="Modal-Anotacoes-@Model.Data.ToString("yyyyMMdd")" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Anotações @Model.Data.ToString("dd/MMM")</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        @foreach (var nota in Model.Anotacoes)
+                        {
+                            <div class="alert alert-light" role="alert">
+                                <h4 class="alert-heading d-flex justify-content-between gap-2">
+                                    <span class="">
+                                        @nota.Titulo
+                                    </span>
+
+                                    @if (this.User.GetUserTipoId() == 4 || this.User.GetUserTipoId() == -1)
+                                    {
+                                        <span class="">
+                                            <form id="form-deletar" class="col-1">
+                                                <input type="hidden" name="Id" value="@nota.Id" />
+                                                <button type="submit" class="btn btn-danger btn-sm btn-deletar-nota">
+                                                    <i class="fas fa-trash-can"></i>
+                                                </button>
+                                            </form>
+                                        </span>
+                                    }
+                                </h4>
+                                <p>
+                                    @nota.Texto
+                                </p>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-fecharModal" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

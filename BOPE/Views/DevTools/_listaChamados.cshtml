@@ -1,0 +1,28 @@
+﻿@model List<ChamadoModel>
+<div class="row">
+    <div class="col-12">
+        <table class="table">
+            <thead>
+                <tr>
+                    <td>ID</td>
+                    <td>Título</td>
+                    <td>Descrição</td>
+                    <td>Data Abertura</td>
+                    <td>Data Fechamento</td>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.id</td>
+                        <td>@item.titulo</td>
+                        <td>@item.descricao</td>
+                        <td>@item.dataAbertura</td>
+                        <td>@item.dataFechamento</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+﻿@model SetorModel
+
+@{
+}
+
+<div class="modal fade" id="cadastroSetor-@Model.Id" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="staticBackdropLabel">@(Model.Id != 0 ? "Editar data" : "Cadastrar data")</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="form-cadastroSetor-@Model.Id" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                    </div>
+
+                    <div class="row">
+                        @Html.HiddenFor(x => x.Id)
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Nome" class="form-label w-100 text-start"></label>
+                            <input asp-for="Nome" class="form-control" placeholder="" />
+                            <span asp-validation-for="Nome" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ResponsavelId" class="form-label w-100 text-start">Responsável</label>
+                            <select asp-for="ResponsavelId" class="form-select">
+                                <option value="">SELECIONE</option>
+                                @await Component.InvokeAsync("DropPessoas", new { tipoIDs = "1,2,3,4,5,6", selecionado = Model.ResponsavelId })
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Hierarquia" class="form-label w-100 text-start"></label>
+                            <input asp-for="Hierarquia" type="number" class="form-control" min="1" max="12" placeholder="Menor número = hierarquia mais alta" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="PaiId" class="form-label w-100 text-start">Departamento Pai (Se cabível)</label>
+                            <select asp-for="PaiId" class="form-select">
+                                <option value="">SELECIONE</option>
+                                @await Component.InvokeAsync("DropSetores", new { selecionado = Model.PaiId })
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Cor" class="form-label w-100 text-start"></label>
+                            <input asp-for="Cor" type="color" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" data-bs-dismiss="modal" aria-label="Close" class="btn btn-secondary">Cancelar</button>
+                        <button type="submit" class="btn btn-success" id="btnSalvar">Salvar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

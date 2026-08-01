@@ -1,0 +1,24 @@
+﻿@model List<UsuarioModel>
+@{
+    var selecionadoId = ViewBag.Selecionado;
+}
+
+@foreach (var usuario in Model)
+{
+    if (usuario.PessoaID == selecionadoId)
+    {
+        <option value="@usuario.PessoaID" selected>@usuario.NomeCompleto</option>
+    }
+    else
+    {
+        <option value="@usuario.PessoaID">@usuario.NomeCompleto</option>
+    }
+}
+
+
+
+@*
+
+@await Component.InvokeAsync("DropPessoas", new { tipoID = tipoIDs (string) })
+
+*@

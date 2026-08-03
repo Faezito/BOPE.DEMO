@@ -62,7 +62,7 @@ builder.Services.AddDbContext<BopeDbContext>(options =>
 // Data Protection persistente
 builder.Services.AddDataProtection()
     .PersistKeysToFileSystem(new DirectoryInfo(@"C:\keys")) // LOCAL NO SERVIDOR
-    .SetApplicationName("BOPE");
+    .SetApplicationName("BOPE.DEMO");
 
 // Sessão
 builder.Services.AddSession(options =>

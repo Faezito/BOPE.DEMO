@@ -51,7 +51,9 @@
                         <a type="button" asp-controller="ServicosExternos" asp-action="CadastroAPI" asp-route-apiID="@api.ID" class="btn btn-secondary btn-sm w-auto">
                             <i class="fa-solid fa-pencil"></i>
                         </a>
-                        <form id="form-deletar" asp-action="Deletar" asp-controller="ServicosExternos" asp-route-id="@api.ID" asp-route-tipo="api" class="d-inline">
+                        <form id="form-deletar" asp-action="Deletar" asp-controller="ServicosExternos" class="d-inline">
+                            <input type="hidden" value="@api.ID" name="id" />
+                            <input type="hidden" value="api" name="tipo" />
                             <button type="submit" class="btn btn-danger btn-sm btn-deletar w-auto">
                                 <i class="fas fa-trash-can"></i>
                             </button>

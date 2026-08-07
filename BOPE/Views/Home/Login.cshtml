@@ -54,7 +54,7 @@
                             <span id="loading" style="display:none; text-align:center;" class="spinner-border spinner-border-sm" role="status"></span>
                         </button>
                         <div class="row py-2">
-                            <button type="button" class="btn text-light" data-bs-toggle="modal" data-bs-target="#modalTipo">
+                            <button type="button" class="btn text-light" data-bs-toggle="modal" data-bs-target="#modalRecSenha">
                                 ESQUECI MINHA SENHA
                             </button>
                         </div>
@@ -69,7 +69,7 @@
 
 <!-- MODAL RECUPERAR SENHA -->
 
-<div class="modal fade" id="modalTipo" tabindex="-1" aria-labelledby="modalTipoLabel" aria-hidden="true">
+<div class="modal fade" id="modalRecSenha" tabindex="-1" aria-labelledby="modalRecSenhaLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -99,9 +99,45 @@
     </div>
 </div>
 
+<!-- MODAL INTRO -->
+
+<div class="modal fade" id="modalIntro" tabindex="-1" aria-labelledby="modalIntroLabel" aria-hidden="false">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title fs-5 fw-bold">
+                    Bem-vindo(a) à demonstração do Portal BOPE!
+                </h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>
+                    Este foi o meu primeiro projeto desenvolvido em <strong>C# e .NET</strong>, criado de forma pró-bono para uma ONG da IASD no Rio de Janeiro. Tenho muito orgulho do resultado, pois foi construído utilizando o padrão <strong>MVC</strong> e os princípios de <strong>Clean Architecture</strong> e <strong>DDD</strong>.
+                </p>
+
+                <div class="alert alert-secondary border-0 my-3">
+                    <strong>Credenciais de Acesso:</strong><br>
+                    <strong>Usuário:</strong> <code>testador</code> | <strong>Senha:</strong> <code>teste123</code>
+                </div>
+
+                <p class="small text-muted mb-1">
+                    * Por ser uma versão de demonstração, algumas funcionalidades estão limitadas e os dados exibidos são fictícios, garantindo total privacidade e segurança.
+                </p>
+                <p class="small text-muted mb-0">
+                    * As melhorias e novas funcionalidades continuam sendo aplicadas na versão principal do sistema.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 @section Scripts {
     <script>
+        $(document).ready(function() {
+            $('#modalIntro').modal('show');
+        });
+
         $("#form-login").on('submit', function (e) {
             e.preventDefault();
 

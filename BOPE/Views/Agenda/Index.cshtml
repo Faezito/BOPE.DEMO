@@ -9,18 +9,18 @@
     <div class="col justify-content-end text-end">
         <form class="" id="pesquisar">
             <div class="row justify-content-between">
-                <div class="col-12">
-                    <h3 class="text-secondary text-uppercase text-sm-start text-center mt-2">Agenda de Eventos</h3>
+                <div class="col-4 mt-auto">
+                    <h3 class="text-secondary text-uppercase text-sm-start text-center my-0">Agenda de Eventos</h3>
                 </div>
-                <div class="col-12">
+                <div class="col-8">
                     <div class="row justify-content-end">
-                        <div class="col-4 col-sm-2 col-xl-2">
+                        <div class="col-4 col-sm-2 col-xl-4">
                             <label asp-for="Mes" class="form-label-sm w-100 text-start">Mês</label>
                             <select asp-for="Mes" class="form-select form-select-sm w-100">
                                 @await Component.InvokeAsync("DropMeses", new { mes = DateTime.Now.Month.ToString() })
                             </select>
                         </div>
-                        <div class="col-4 col-sm-2 col-xl-2">
+                        <div class="col-4 col-sm-2 col-xl-4">
                             <label asp-for="Ano" class="form-label-sm w-100 text-start">Ano</label>
                             <select asp-for="Ano" class="form-select form-select-sm w-100">
                                 @await Component.InvokeAsync("DropAnos", new { anoInicio = 2026 })
